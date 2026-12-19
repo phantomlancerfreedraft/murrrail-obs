@@ -1,6 +1,6 @@
 # MurrRail · бесплатный таймер для OBS Studio
 
-**[Настроить свой таймер](https://phantomlancerfreedraft.github.io/murrrail-obs/)** · [Скачать ZIP для работы офлайн](https://github.com/phantomlancerfreedraft/murrrail-obs/archive/refs/heads/main.zip) · [English](#english)
+**[Настроить свой таймер](https://phantomlancerfreedraft.github.io/murrrail-obs/)** · [Скачать ZIP для работы офлайн](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/download/v1.0.0/MurrRail-Free.zip) · [English](#english)
 
 Пока вы настраиваете микрофон, рыжий кот отсчитывает минуты до эфира. На паузе он засыпает. Когда время выйдет, зрители увидят «Начинаем!» или вашу фразу.
 
@@ -9,6 +9,8 @@
 Таймер работает поверх игры, камеры или заставки. Выберите время, цвет и две подписи. Регистрация не нужна. [Посмотреть примеры полноэкранных заставок](#studio).
 
 ### Настройка
+
+[Посмотреть видеоинструкцию за 49 секунд](https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html) · [Скачать урок, MP4](https://phantomlancerfreedraft.github.io/murrrail-obs/obs-timer.mp4)
 
 В OBS Studio выберите **Источники → + → Браузер**. Укажите ширину **960** и высоту **280**. Дальше выберите удобный способ.
 
@@ -55,7 +57,7 @@
 
 ## English
 
-**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/#en)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/archive/refs/heads/main.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
+**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/#en)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/download/v1.0.0/MurrRail-Free.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
 
 In OBS Studio, add a **Browser** source and set the viewport to **960 × 280**. Choose **Copy OBS source link** and paste the link in the URL field. This needs internet access to load. Anyone with the link can see your captions. For offline use, download the HTML timer, check **Local file** and select the downloaded timer. The chequerboard marks the transparent area.
 

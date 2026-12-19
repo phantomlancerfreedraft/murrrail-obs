@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как добавить таймер обратного отсчёта в OBS Studio · MurrRail</title>
+<meta name="description" content="Урок на 49 секунд. Настройте бесплатный таймер для стрима в OBS по ссылке или через локальный HTML. Прозрачный фон, пауза, сброс и перезапуск при смене сцены.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=">
+<meta property="og:url" content="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
+<meta property="og:title" content="Как добавить таймер в OBS Studio">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Два варианта запуска, размеры источника и управление таймером с котом. Смотрите или читайте.">
+<meta property="og:image" content="https://phantomlancerfreedraft.github.io/murrrail-obs/lesson-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"Как добавить таймер в OBS Studio","description":"Настройка таймера MurrRail. Показаны два варианта запуска, размеры браузерного источника и управление отсчётом.","inLanguage":"ru","duration":"PT49S","uploadDate":"2026-12-19","contentUrl":"https://phantomlancerfreedraft.github.io/murrrail-obs/obs-timer.mp4","thumbnailUrl":"https://phantomlancerfreedraft.github.io/murrrail-obs/lesson-cover.png"}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0d101c;--fg:#faf7ec;--faint:#b4bbd2;--mint:#77ecd3;--panel:#1b1f30;--edge:#34384b;--active:#68edd1}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#19283a 0%,transparent 42%),var(--base);font:16px/1.53 'Segoe UI',Arial,sans-serif;color:var(--fg);min-height:100vh}
+main{width:min(92%,1130px);margin:auto;padding:20px 0 42px}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+header,footer,.mark,.paths,.actions,.meta{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #ffffff20}
+.mark{font-size:23px;font-weight:800;letter-spacing:-.8px;color:var(--fg);gap:10px}
+.mark img{image-rendering:pixelated;width:45px}
+header>a:last-child{padding:9px 14px;border:1px solid #81dbc660;background:#54e2c20c;border-radius:10px;font-weight:650;font-size:15px}
+.meta{color:#f7bb8d;font-size:13px;font-weight:700;letter-spacing:.1em;margin:28px 0 9px;text-transform:uppercase;flex-wrap:wrap}
+.meta span+span:before{content:'/';margin-right:12px;color:#727b98}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,52px);line-height:1.12;letter-spacing:-.047em;max-width:970px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.03em}
+h3{font-size:23px;letter-spacing:-.02em}
+.intro{color:var(--faint);font-size:18px;max-width:840px;margin-top:12px}
+section{margin-top:37px;scroll-margin-top:20px}
+.player{display:grid;grid-template-columns:1.94fr 1fr;gap:24px;align-items:start;margin-top:26px}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#151632;border-radius:16px;border:1px solid var(--edge)}
+.times{border:1px solid var(--edge);border-radius:16px;padding:17px 18px;background:var(--panel)}
+.times h2{font-size:20px;margin:0 7px 12px}
+button{color:var(--fg);font:inherit;line-height:1.26;display:flex;width:100%;gap:16px;align-items:center;text-align:left;background:transparent;border:0;border-radius:7px;cursor:pointer;padding:11px 9px}
+button span{font:600 14px Consolas,monospace;color:var(--mint)}
+button:hover,button[aria-current=true]{background:#2a3046}
+button:focus-visible,summary:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hint,footer{font-size:14px;color:var(--faint)}.hint{margin-top:10px}
+.paths{align-items:stretch;gap:18px}.paths article{flex:1;min-width:0;background:var(--panel);border:1px solid var(--edge);padding:24px 26px;border-radius:16px}
+.steps{font-size:13px;font-weight:650;letter-spacing:.07em;color:var(--mint);text-transform:uppercase;margin-bottom:9px}
+ol{padding-left:22px;margin-bottom:4px}li{padding-left:3px}li+li{margin-top:10px}
+li::marker{font-weight:700;color:var(--mint)}
+p{color:#d8dced}.paths p,.faq p{margin-top:9px}
+kbd,code{overflow-wrap:anywhere;border-radius:4px;font-size:14px;color:var(--fg)}
+kbd{font:600 14px Consolas,monospace;border:1px solid #4d536e;background:#23283b;padding:4px 8px;white-space:nowrap}
+.actions{flex-wrap:wrap;gap:12px 28px;margin-top:24px}.actions a{font-weight:650}
+.actions .main{display:inline-block;background:var(--mint);color:#11242b;border-radius:10px;padding:13px 23px;font-size:16px}.actions .main:hover{background:#96f4e3;text-decoration:none}
+.control{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:20px 0 0}
+.control p{padding:14px 0;border-bottom:1px solid var(--edge)}
+.control p span{display:inline-block;min-width:116px}
+.faq details{border-bottom:1px solid var(--edge);padding:16px 3px}.faq summary{font-size:18px;cursor:pointer;font-weight:600}.faq h2{margin-bottom:6px}
+.faq p{max-width:850px;line-height:1.65}
+footer{padding-top:22px;gap:12px 28px;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--edge)}
+@media(max-width:900px){.player{grid-template-columns:1fr;gap:14px}.times div{display:grid;grid-template-columns:1fr 1fr}.times button{gap:9px;padding:11px 7px;font-size:15px}.paths{flex-direction:column}.control{grid-template-columns:1fr;gap:0}main{max-width:750px}}
+@media(max-width:520px){header>a:last-child{font-size:13px;padding:8px 11px}.mark{font-size:20px;gap:6px}.mark img{width:37px}.times div{display:block}.meta{font-size:11px;gap:7px}.meta span+span:before{margin-right:7px}.intro{font-size:16px}.times{padding:14px}.paths article{padding:20px 19px}.control p span{display:flex;gap:8px;margin-bottom:9px}section{margin-top:29px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="mark" href="index.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=" alt="">MurrRail</a>
+ <a href="index.html">Открыть редактор</a>
+</header>
+<div class="meta"><span>OBS Studio</span><span>49 секунд</span><span>Без звука</span></div>
+<h1>Как добавить таймер обратного отсчёта в OBS Studio</h1>
+<p class="intro">Рыжий кот отсчитывает время до стрима, а на паузе засыпает. Можно вставить ссылку или сохранить один HTML-файл. Оба варианта работают с прозрачным фоном.</p>
+<div class="player">
+ <div>
+ <video id="lesson" controls playsinline preload="metadata" width="1280" style="height:auto" poster="lesson-cover.png" aria-label="Урок добавления таймера в OBS, письменная инструкция ниже">
+ <source src="obs-timer.mp4" type="video/mp4">Видео можно скачать ниже.</video>
+ <p class="hint"><a href="obs-timer.mp4" download>Скачать урок, MP4 · 1,31 МБ</a>　Все шаги есть в тексте под видео.</p>
+ </div>
+ <div class="times"><h2>Перейти к моменту</h2><div>
+ <button data-t="0"><span>00:00</span>Таймер в эфире</button>
+ <button data-t="6"><span>00:06</span>Время, цвет и надпись</button>
+ <button data-t="13"><span>00:13</span>Ссылка из редактора</button>
+ <button data-t="19"><span>00:19</span>Источник «Браузер»</button>
+ <button data-t="27"><span>00:27</span>Запуск без интернета</button>
+ <button data-t="34"><span>00:34</span>Пауза и сброс</button>
+ <button data-t="42"><span>00:42</span>QR-код редактора</button>
+ </div></div>
+</div>
+<section class="paths">
+<article><div class="steps">Вариант 1</div><h3>По ссылке</h3>
+<p>Удобно, если хотите сразу проверить таймер в OBS. Для загрузки нужен интернет.</p>
+<ol><li>В <a href="index.html">редакторе</a> задайте минуты и секунды. Введите подпись для отсчёта и фразу, которую увидят зрители в конце.</li>
+<li>Нажмите «Скопировать ссылку для OBS». Если браузер не разрешит копирование, скопируйте выделенную строку вручную.</li>
+<li>В OBS откройте «Источники» → + → «Браузер». Оставьте «Локальный файл» выключенным. Вставьте ссылку в поле URL.</li>
+<li>Укажите ширину <strong>960</strong> и высоту <strong>280</strong>. Подтвердите изменения и перетащите плашку в нужную часть сцены.</li></ol>
+<p class="hint">Текст подписи хранится в ссылке. Её можно передать коллеге, но не вписывайте туда личные данные.</p>
+</article>
+<article><div class="steps">Вариант 2</div><h3>Через локальный HTML</h3>
+<p>Подойдёт, если хотите запускать сцену без подключения к сайту.</p>
+<ol><li>Настройте таймер и нажмите «Скачать таймер для OBS». Положите <code>MurrRail-Timer.html</code> в папку, где он останется.</li>
+<li>В OBS откройте «Источники» → + → «Браузер». Включите «Локальный файл» и выберите сохранённый HTML.</li>
+<li>Укажите размер <strong>960 × 280</strong>. Поставьте источник выше камеры или игры в списке, чтобы плашка была видна поверх изображения.</li>
+<li>Если хотите обойтись без настройки, <a href="MurrRail-Timer.html" download>скачайте отсчёт на пять минут</a>. Его можно сразу использовать в OBS.</li></ol>
+<p class="hint">Отсчёт в редакторе и в OBS независимы. В сохранённом файле остаётся полное время.</p>
+</article>
+</section>
+<section>
+<h2>Как управлять таймером</h2>
+<p class="intro">Нажмите правой кнопкой на источник «Браузер» и выберите «Взаимодействовать». Кнопки действуют в открытом окне.</p>
+<div class="control">
+<p><span><kbd>Пробел</kbd></span>Пауза или продолжение. Можно щёлкнуть по коту.</p>
+<p><span><kbd>R</kbd></span>Сброс до исходного времени.</p>
+<p><span><kbd>+</kbd></span>Добавить одну минуту.</p>
+<p><span><kbd>−</kbd></span>Убрать одну минуту.</p>
+</div>
+</section>
+<section class="faq"><h2>Если таймер ведёт себя неожиданно</h2>
+<details><summary>Как запускать отсчёт при переключении сцены?</summary><p>В редакторе включите запуск при открытии файла. В OBS включите обновление браузера при активации сцены. Чтобы отсчёт шёл и в фоне, оставьте обновление и выгрузку невидимого источника выключенными. <a href="https://obsproject.com/kb/browser-source" rel="noopener noreferrer">Справка OBS Studio об источнике «Браузер»</a>.</p></details>
+<details><summary>Как запустить таймер вручную?</summary><p>Снимите отметку «Запускать при открытии файла» и заново скопируйте ссылку или скачайте таймер. Обновите источник в OBS. Когда будете готовы, откройте «Взаимодействовать» и нажмите пробел.</p></details>
+<details><summary>Почему на стриме видны клетки и кнопки редактора?</summary><p>Вероятно, вы добавили страницу настройки. Возьмите адрес через кнопку «Скопировать ссылку для OBS» или выберите скачанный HTML. В самом таймере нет редактора и клетчатой подложки.</p></details>
+<details><summary>Почему время или надпись не поменялись?</summary><p>После каждой правки обновите адрес в свойствах источника или замените файл. Если имя и путь те же, обновите кеш браузерного источника. Нажатия «+1 мин» и «−1 мин» в окне предпросмотра меняют только пробный отсчёт.</p></details>
+<details><summary>Запустится ли эфир, когда на таймере будет ноль?</summary><p>Когда время выйдет, изменится надпись. Запуск трансляции и переключение сцен остаются под вашим управлением.</p></details>
+</section>
+<div class="actions">
+<a class="main" href="index.html">Настроить свой таймер</a>
+<a href="https://github.com/phantomlancerfreedraft/murrrail-obs#studio">Примеры полноэкранных заставок на GitHub ↗</a>
+</div>
+<footer><span>MurrRail · Независимый проект. Код и графика созданы с помощью ИИ.</span>
+<a href="https://github.com/phantomlancerfreedraft/murrrail-obs/issues">Задать технический вопрос ↗</a></footer>
+</main>
+<script>
+const video=document.getElementById('lesson'),chapters=[...document.querySelectorAll('button[data-t]')];
+function highlight(){
+ const current=chapters.filter(b=>Number(b.dataset.t)<=video.currentTime).pop();
+ for(const b of chapters)b.setAttribute('aria-current',String(b===current));
+}
+for(const button of chapters)button.onclick=()=>{
+ const seconds=Number(button.dataset.t);
+ const jump=()=>{video.currentTime=seconds;highlight()};
+ if(video.readyState>0)jump();else video.addEventListener('loadedmetadata',jump,{once:true});
+ video.play().catch(()=>{});
+ if(video.getBoundingClientRect().top<0)video.scrollIntoView({block:'center'});
+};
+video.ontimeupdate=highlight;video.onseeked=highlight;highlight();
+</script>
+</body></html>
