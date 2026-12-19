@@ -1,6 +1,6 @@
 # MurrRail · бесплатный таймер для OBS Studio
 
-**[Настроить свой таймер](https://phantomlancerfreedraft.github.io/murrrail-obs/)** · [Скачать ZIP для работы офлайн](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/download/v1.0.0/MurrRail-Free.zip) · [English](#english)
+**[Настроить свой таймер](https://phantomlancerfreedraft.github.io/murrrail-obs/)** · [Скачать ZIP для работы офлайн](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/latest/download/MurrRail-Free.zip) · [English](#english)
 
 Пока вы настраиваете микрофон, рыжий кот отсчитывает минуты до эфира. На паузе он засыпает. Когда время выйдет, зрители увидят «Начинаем!» или вашу фразу.
 
@@ -43,7 +43,7 @@
 
 ## Studio
 
-Для прозрачного отсчёта достаточно [бесплатного таймера](https://phantomlancerfreedraft.github.io/murrrail-obs/). Если нужна целая сцена, в **[MurrRail Studio за 199 ₽](https://app.lava.top/products/f07dd23f-af7e-441c-9b63-0c4612ca8fa8)** есть три станции. В горах идёт снег, у маяка садится солнце, а в ночном городе проезжает поезд.
+Для прозрачного отсчёта достаточно [бесплатного таймера](https://phantomlancerfreedraft.github.io/murrrail-obs/). Если нужна целая сцена, в **[MurrRail Studio за 149 ₽](https://app.lava.top/products/f07dd23f-af7e-441c-9b63-0c4612ca8fa8)** есть три станции. В горах идёт снег, у маяка садится солнце, а в ночном городе проезжает поезд.
 
 ![Примеры заставок Studio для начала стрима, перерыва и совместной учёбы](motion.gif)
 
@@ -57,7 +57,7 @@
 
 ## English
 
-**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/#en)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/download/v1.0.0/MurrRail-Free.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
+**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/#en)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/latest/download/MurrRail-Free.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
 
 In OBS Studio, add a **Browser** source and set the viewport to **960 × 280**. Choose **Copy OBS source link** and paste the link in the URL field. This needs internet access to load. Anyone with the link can see your captions. For offline use, download the HTML timer, check **Local file** and select the downloaded timer. The chequerboard marks the transparent area.
 
