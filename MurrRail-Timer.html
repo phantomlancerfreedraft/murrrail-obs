@@ -58,6 +58,7 @@ function kitchenTimer(seconds, auto, at=Date.now()) {
   }
   function action(key,t=Date.now()){
     const used=elapsed(t);let left=Math.max(0,span-used);
+    if(key==='end'){lower=span;stamp=t;live=true}
     if(key==='reset'){lower=0;stamp=t;span=duration;live=!!auto}
     if(key==='toggle'){
       if(left<=0){span=duration;lower=0;live=true}
@@ -67,11 +68,11 @@ function kitchenTimer(seconds, auto, at=Date.now()) {
     if(key==='plus'||key==='minus'){
       let next=Math.min(max,Math.max(0,left+(key==='plus'?60000:-60000)));
       if(left<=0&&next>0){lower=0;span=next;live=true;stamp=t}
-      else if(left>0){lower=used;span=Math.max(1,used+next);stamp=t}
+      else if(left>0){lower=next===0?Math.max(1,used):used;span=Math.max(1,used+next);stamp=t}
     }
     return read(t)
   }
-  return {read,action}
+  return {read,action,overflow:t=>Math.max(0,elapsed(t)-span)}
 }
 function railTime(seconds){
   const f=n=>String(Math.floor(n)).padStart(2,'0');
@@ -127,4 +128,23 @@ function startBadge(settings) {
  canvas.addEventListener('click',()=>{timer.action('toggle');render()});
  render();setInterval(render,settings.still?250:100);
 }
-startBadge({"title":"До начала эфира","done":"Начинаем!","color":"#68edd1","seconds":300,"auto":true,"still":false})</script></html>
+function railLinkSettings(fallback,fragment) {
+ if(!fragment||fragment.length>2600)return fallback;
+ const p=new URLSearchParams(fragment.replace(/^#/,'')),raw=p.get('t'),c=p.get('c');
+ if(!/^\d{1,6}$/.test(raw)||+raw<1||+raw>359999)return fallback;
+ const english=p.get('lang')==='en';
+ const label=(key,defaultText)=>{
+   const str=(p.get(key)||'').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
+   return Array.from(str).slice(0,36).join('')||defaultText;
+ };
+ return {seconds:+raw, color:/^[a-f0-9]{6}$/i.test(c||'')?'#'+c:fallback.color,
+  title:label('title',english?'Starting soon':fallback.title),
+  done:label('end',english?'We’re live!':fallback.done),
+  still:p.get('still')==='1',auto:p.get('autostart')!=='0'};
+}
+function showSource(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ document.documentElement.lang=params.get('lang')==='en'?'en':'ru';
+ startBadge(railLinkSettings({"title":"До начала эфира","done":"Начинаем!","color":"#68edd1","seconds":300,"auto":true,"still":false},location.hash));
+}
+showSource();window.addEventListener('hashchange',()=>location.reload())</script></html>

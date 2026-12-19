@@ -6,6 +6,16 @@
 <meta name="description" content="Бесплатный таймер обратного отсчёта для OBS с пиксельным котом. Скачайте HTML и добавьте в эфир. Настройка в браузере, без регистрации.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>MurrRail — таймер для OBS с пиксельным котом</title>
+<link rel="canonical" href="https://phantomlancerfreedraft.github.io/murrrail-obs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бесплатный таймер для OBS Studio с пиксельным котом">
+<meta property="og:description" content="Напишите свою фразу, выберите время и цвет. Скопируйте ссылку в OBS или скачайте таймер для работы без сети. RU / EN.">
+<meta property="og:url" content="https://phantomlancerfreedraft.github.io/murrrail-obs/">
+<meta property="og:image" content="https://phantomlancerfreedraft.github.io/murrrail-obs/social-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Рыжий кот MurrRail у ночной станции. Таймер для OBS.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=">
 <style>
 *{box-sizing:border-box}
@@ -56,6 +66,11 @@ summary{color:var(--fg);cursor:pointer;font-size:17px;font-weight:650}ol{padding
 li+li{margin-top:4px}kbd{color:var(--fg);padding:2px 6px;border:1px solid #454c63;border-radius:4px;font:13px ui-monospace,monospace}
 footer{font-size:13px;margin:22px 4px;flex-wrap:wrap}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
 .error{color:#ffb48e}
+#copyLink{width:100%;margin-top:9px;font-size:15px}
+#sourceLink{margin-top:6px;padding:7px;font:13px monospace}
+.docs{margin:19px 0 0;display:flex;gap:12px 25px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px}
+.docs a{border-bottom:1px solid #68edd13b}
+form,.window,.columns>*{min-width:0}
 @media(max-width:840px){.columns{grid-template-columns:1fr}.frame{min-height:170px;padding:29px 5%}main{max-width:660px}.actions{padding:15px 8px}.actions button{padding:6px 9px}#play{min-width:83px}.hint{margin:0 12px 16px}.window>.between{padding:15px 18px}}
 @media(max-width:440px){.mark small{display:none}.columns{gap:14px;margin-top:20px}.frame{min-height:135px}.actions{gap:6px}.actions button{min-height:36px;font-size:13px}.intro{font-size:15px}form{padding:18px}.setup{padding:16px}nav button{padding:7px 9px}.swatches{gap:12px}}
 </style>
@@ -67,7 +82,7 @@ footer{font-size:13px;margin:22px 4px;flex-wrap:wrap}a{color:var(--mint);text-de
  <nav><button id="ru" lang="ru" aria-pressed="true">RU</button><button id="en" lang="en" aria-pressed="false">EN</button></nav>
 </header>
 <h1 data-en="A countdown for your stream">Таймер до начала стрима</h1>
-<p class="intro" data-en="Pick a time and a caption. Download the timer and add it to OBS as a local file.">Укажите время и подпись. Готовый таймер можно скачать и добавить в OBS как локальный файл.</p>
+<p class="intro" data-en="Set the time and caption. Use the link in OBS Studio or download a local copy.">Укажите время и подпись. Скопируйте ссылку в OBS Studio или скачайте таймер для работы без интернета.</p>
 <div class="columns">
  <section class="window">
   <div class="between"><span class="little" data-en="Preview">Как в эфире</span><span class="light" id="state"></span></div>
@@ -96,20 +111,27 @@ footer{font-size:13px;margin:22px 4px;flex-wrap:wrap}a{color:var(--mint);text-de
   <label class="inline"><input id="still" type="checkbox"><span data-en="Turn off the cat animation">Отключить анимацию кота</span></label>
   <div>
    <button type="submit" class="download" data-en="↓  Download timer for OBS">↓  Скачать таймер для OBS</button>
+   <button id="copyLink" type="button" data-en="Copy OBS source link">Скопировать ссылку для OBS</button>
+   <input id="sourceLink" aria-label="URL · OBS Studio" type="text" readonly hidden>
    <p role="status" id="saveNote" class="caption"></p>
   </div>
  </form>
 </div>
-<details class="setup" open><summary data-en="Adding your timer to OBS Studio">Как добавить таймер в OBS Studio</summary>
+<div class="docs">
+ <a href="#setup" data-en="How to add the timer to OBS">Как добавить таймер в OBS</a>
+ <a href="https://github.com/phantomlancerfreedraft/murrrail-obs#studio" target="_blank" rel="noopener noreferrer" data-en="See the stream scenes on GitHub ↗">Примеры заставок на GitHub ↗</a>
+</div>
+<details id="setup" class="setup" open><summary data-en="Adding your timer to OBS Studio">Как добавить таймер в OBS Studio</summary>
 <ol>
- <li data-en="Download the timer, then move MurrRail-Timer.html to a folder where you can leave it.">Нажмите «Скачать таймер для OBS». Перенесите MurrRail-Timer.html в постоянную папку.</li>
- <li data-en="In Sources, click + → Browser. Enable Local file, choose the saved file and set the size to 960 × 280.">В блоке «Источники» нажмите + → Браузер. Отметьте «Локальный файл», выберите скачанный HTML. Укажите ширину 960 и высоту 280.</li>
+ <li data-en="In Sources, click + → Browser. Set width to 960 and height to 280. Choose either a link or a local file.">В блоке «Источники» нажмите + → Браузер. Укажите ширину 960 и высоту 280. Дальше выберите один из двух способов.</li>
+ <li data-en="For a link, leave Local file off. Paste the copied link into URL. This needs internet access to load. Anyone with the link can see your captions.">По ссылке. Оставьте «Локальный файл» выключенным. Вставьте ссылку в поле URL. Для загрузки нужен интернет. Ваши подписи видны всем, у кого есть ссылка.</li>
+ <li data-en="For offline use, download MurrRail-Timer.html and keep it in a permanent folder. Enable Local file and select the downloaded timer.">Без интернета. Скачайте MurrRail-Timer.html и перенесите в постоянную папку. Включите «Локальный файл» и выберите скачанный таймер.</li>
  <li data-en="To restart the countdown every time you return, enable Refresh browser when scene becomes active. Leave it off to keep counting between scenes.">Чтобы отсчёт начинался заново при каждом возвращении на сцену, включите обновление браузера при активации сцены. Для непрерывного отсчёта оставьте обновление и выгрузку скрытого источника выключенными.</li>
  <li data-en="Right-click the source and choose Interact. Click the cat to pause or continue. Use your keyboard for other controls.">Нажмите правой кнопкой на источник → «Взаимодействовать». Щёлкните по коту для паузы или продолжения. Можно пользоваться клавиатурой.</li>
 </ol>
 <p><kbd data-en="Space">Пробел</kbd> <span data-en="pause or resume">пауза и запуск</span>　<kbd>R</kbd> <span data-en="reset">сброс</span>　<kbd>−</kbd> <kbd>+</kbd> <span data-en="adjust by a minute">убрать или добавить минуту</span></p>
 </details>
-<footer><span data-en="Works offline. No sign-in or analytics.">Работает офлайн. Без регистрации и сбора статистики.</span><a href="https://github.com/phantomlancerfreedraft/murrrail-obs" target="_blank" rel="noopener noreferrer">MurrRail · GitHub ↗</a></footer>
+<footer><span data-en="The downloaded timer works offline. No account or tracking scripts.">Скачанный таймер работает офлайн. Без регистрации и счётчиков посещаемости.</span><a href="https://github.com/phantomlancerfreedraft/murrrail-obs" target="_blank" rel="noopener noreferrer">MurrRail · GitHub ↗</a></footer>
 </main>
 <script>
 // MurrRail · original 40 × 36 station cat. Can be used on any canvas.
@@ -175,6 +197,7 @@ function kitchenTimer(seconds, auto, at=Date.now()) {
   }
   function action(key,t=Date.now()){
     const used=elapsed(t);let left=Math.max(0,span-used);
+    if(key==='end'){lower=span;stamp=t;live=true}
     if(key==='reset'){lower=0;stamp=t;span=duration;live=!!auto}
     if(key==='toggle'){
       if(left<=0){span=duration;lower=0;live=true}
@@ -184,11 +207,11 @@ function kitchenTimer(seconds, auto, at=Date.now()) {
     if(key==='plus'||key==='minus'){
       let next=Math.min(max,Math.max(0,left+(key==='plus'?60000:-60000)));
       if(left<=0&&next>0){lower=0;span=next;live=true;stamp=t}
-      else if(left>0){lower=used;span=Math.max(1,used+next);stamp=t}
+      else if(left>0){lower=next===0?Math.max(1,used):used;span=Math.max(1,used+next);stamp=t}
     }
     return read(t)
   }
-  return {read,action}
+  return {read,action,overflow:t=>Math.max(0,elapsed(t)-span)}
 }
 function railTime(seconds){
   const f=n=>String(Math.floor(n)).padStart(2,'0');
@@ -259,6 +282,30 @@ function saveAsFile(data,name,type='text/html;charset=utf-8'){
  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
 
+
+// The URL fragment is read by the timer in the browser. No configuration server.
+function railSourceLink(config, language) {
+ const query=new URLSearchParams({
+   t:String(config.seconds),c:config.color.slice(1),title:config.title,end:config.done,
+   autostart:config.auto?'1':'0',still:config.still?'1':'0',lang:language==='en'?'en':'ru'
+ });
+ return 'https://phantomlancerfreedraft.github.io/murrrail-obs/MurrRail-Timer.html#'+query;
+}
+function railLinkSettings(fallback,fragment) {
+ if(!fragment||fragment.length>2600)return fallback;
+ const p=new URLSearchParams(fragment.replace(/^#/,'')),raw=p.get('t'),c=p.get('c');
+ if(!/^\d{1,6}$/.test(raw)||+raw<1||+raw>359999)return fallback;
+ const english=p.get('lang')==='en';
+ const label=(key,defaultText)=>{
+   const str=(p.get(key)||'').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
+   return Array.from(str).slice(0,36).join('')||defaultText;
+ };
+ return {seconds:+raw, color:/^[a-f0-9]{6}$/i.test(c||'')?'#'+c:fallback.color,
+  title:label('title',english?'Starting soon':fallback.title),
+  done:label('end',english?'We’re live!':fallback.done),
+  still:p.get('still')==='1',auto:p.get('autostart')!=='0'};
+}
+
 const $=id=>document.getElementById(id);
 let language='ru',timer,color='#68edd1',lastShown='';
 const tr=(a,b)=>language==='en'?b:a;
@@ -281,6 +328,7 @@ function paint(){
  $('badge').setAttribute('aria-label',phase+' '+railTime(s.seconds));
 }
 function clearStatus(){
+ $('sourceLink').hidden=true;$('sourceLink').value='';
  $('saveNote').classList.remove('error');
  $('saveNote').textContent=tr('Сохранится полный отсчёт','The downloaded file starts at')+' · '+railTime(config().seconds)+' · 960 × 280';
 }
@@ -316,11 +364,33 @@ for(let button of document.querySelectorAll('[data-preset]'))button.onclick=()=>
 }
 for(let op of ['play','reset','minus','plus'])$(op).onclick=()=>previewAction(op==='play'?'toggle':op);
 $('badge').onclick=()=>previewAction('toggle');bindRailKeys(previewAction);
-$('settings').onsubmit=e=>{
- e.preventDefault();
- if(+$('min').value*60 + +$('sec').value<1){
-   $('saveNote').classList.add('error');$('saveNote').textContent=tr('Укажите хотя бы 1 секунду.','Enter at least 1 second.');$('sec').focus();return;
+$('copyLink').onclick=async()=>{
+ if(!$('settings').reportValidity()||!canExport())return;
+ const url=railSourceLink(config(),language);
+ const input=$('sourceLink');
+ input.value=url;input.hidden=false;
+ $('saveNote').classList.remove('error');
+ try{
+   await navigator.clipboard.writeText(url);
+   if(input.value===url)$('saveNote').textContent=tr('Ссылка скопирована. Вставьте её в поле URL источника «Браузер».','Link copied. Paste it in the URL field of a Browser source.');
+ }catch{
+   if(input.value!==url)return;
+   input.focus();input.select();
+   $('saveNote').textContent=tr('Скопируйте выделенную ссылку и вставьте её в поле URL в OBS.','Copy the selected link and paste it into the URL field in OBS.');
  }
+};
+$('sourceLink').onclick=e=>e.target.select();
+document.querySelector('a[href="#setup"]').onclick=e=>{
+ e.preventDefault();$('setup').open=true;$('setup').scrollIntoView();$('setup').querySelector('summary').focus({preventScroll:true});
+};
+function canExport(){
+ if(+$('min').value*60 + +$('sec').value<1){
+   $('saveNote').classList.add('error');$('saveNote').textContent=tr('Укажите хотя бы 1 секунду.','Enter at least 1 second.');$('sec').focus();return false;
+ }
+ return true;
+}
+$('settings').onsubmit=e=>{
+ e.preventDefault();if(!canExport())return;
  const cfg=config();saveAsFile(badgePage(cfg),'MurrRail-Timer.html');
  $('saveNote').classList.remove('error');
  $('saveNote').textContent=tr('Добавьте в OBS файл','Add this file to OBS')+' MurrRail-Timer.html · '+railTime(cfg.seconds);

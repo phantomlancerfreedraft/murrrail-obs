@@ -1,18 +1,25 @@
-# MurrRail · таймер с котом для OBS Studio
+# MurrRail · бесплатный таймер для OBS Studio
 
-Пока вы настраиваете микрофон, рыжий кот отсчитывает минуты до эфира. На паузе он засыпает. В ноль надпись меняется на «Начинаем!» или на ваш текст.
+**[Настроить свой таймер](https://phantomlancerfreedraft.github.io/murrrail-obs/)** · [Скачать ZIP для работы офлайн](https://github.com/phantomlancerfreedraft/murrrail-obs/archive/refs/heads/main.zip) · [English](#english)
+
+Пока вы настраиваете микрофон, рыжий кот отсчитывает минуты до эфира. На паузе он засыпает. Когда время выйдет, зрители увидят «Начинаем!» или вашу фразу.
 
 ![Таймер на прозрачном фоне с котом и отметкой прогресса](preview.png)
 
-**[Скачать таймер и редактор в ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/archive/refs/heads/main.zip)** · [English instructions](#english)
+Таймер работает поверх игры, камеры или заставки. Выберите время, цвет и две подписи. Регистрация не нужна. [Посмотреть примеры полноэкранных заставок](#studio).
 
 ### Настройка
 
-1. Распакуйте архив. Для готового отсчёта на пять минут сразу возьмите `MurrRail-Timer.html`.
-2. Если хотите поменять время, цвет или подпись, откройте `index.html` в Chrome. Нажмите «Скачать таймер для OBS» и сохраните файл в постоянную папку.
-3. В OBS Studio выберите **Источники → + → Браузер**. Включите «Локальный файл» и выберите сохранённый таймер. Укажите ширину **960** и высоту **280**. Фон прозрачный.
+В OBS Studio выберите **Источники → + → Браузер**. Укажите ширину **960** и высоту **280**. Дальше выберите удобный способ.
 
-В OBS добавляется файл таймера. Сам редактор нужен только для настройки. Пробный отсчёт в редакторе не сокращает время в скачанном файле.
+| Как запускать | В [редакторе](https://phantomlancerfreedraft.github.io/murrrail-obs/) | В свойствах источника OBS |
+|---|---|---|
+| По ссылке | Нажмите «Скопировать ссылку для OBS» | Оставьте «Локальный файл» выключенным и вставьте ссылку в поле URL |
+| Без интернета | Нажмите «Скачать таймер для OBS». Положите файл в постоянную папку | Включите «Локальный файл» и выберите скачанный HTML |
+
+Уже скачали ZIP? Распакуйте архив и откройте `index.html` в Chrome. В файле `MurrRail-Timer.html` уже настроен отсчёт на пять минут.
+
+Время в окне предпросмотра идёт отдельно. В эфире отсчёт начнётся с выбранной длительности. Если выбрали ссылку, для загрузки нужен интернет. Подписи хранятся в самой ссылке, и их увидит любой, кому вы её отправите.
 
 ### Во время эфира
 
@@ -26,19 +33,35 @@
 
 Чтобы при каждом переходе на сцену отсчёт начинался заново, включите обновление браузера при активации сцены. Если таймер должен идти в фоне, оставьте этот параметр и выгрузку скрытого источника выключенными.
 
-### Что ещё есть у MurrRail
+### Если что-то пошло не так
 
-На [странице проекта](https://app.lava.top/murrrail) — оформление для стримов. Этот таймер бесплатный, работает локально и не требует учётной записи.
+- **На стриме видны кнопки и клетки.** В OBS попал редактор. Замените его на ссылку с кнопки «Скопировать ссылку для OBS» или скачанный файл таймера.
+- **Отсчёт закончился до эфира.** Снимите отметку «Запускать при открытии файла», сохраните таймер заново и запускайте его щелчком в окне «Взаимодействовать».
+- **После правки остался старый текст.** Скопируйте новую ссылку или скачайте таймер ещё раз. Замените источник в OBS или обновите его кеш, если сохранили файл под прежним именем.
+
+## Studio
+
+Для прозрачного отсчёта достаточно [бесплатного таймера](https://phantomlancerfreedraft.github.io/murrrail-obs/). Если нужна целая сцена, в **[MurrRail Studio за 199 ₽](https://app.lava.top/products/f07dd23f-af7e-441c-9b63-0c4612ca8fa8)** есть три станции. В горах идёт снег, у маяка садится солнце, а в ночном городе проезжает поезд.
+
+![Примеры заставок Studio для начала стрима, перерыва и совместной учёбы](motion.gif)
+
+В наборе 10 шаблонов, каждый в трёх оформлениях, на русском и английском. Помимо заставок в редакторе есть таймер работы и отдыха, часы, фон без текста, рамка камеры и подпись канала. Разовая покупка. ZIP с редактором и сценами выдаёт Lava.top.
+
+<details><summary>Посмотреть прозрачные виджеты Studio</summary>
+
+![Два таймера, рамка для камеры и подпись канала](widgets.png)
+
+</details>
 
 ## English
 
-**[Download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/archive/refs/heads/main.zip)** and extract it. Open `index.html` in Chrome and select **EN**. Set a countdown, pick a colour and write the message you want viewers to see at zero. Download the HTML timer.
+**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/#en)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/archive/refs/heads/main.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
 
-In OBS Studio, add a **Browser** source. Check **Local file**, select the timer and set the viewport to **960 × 280**. The chequerboard is just a preview of the transparent area.
+In OBS Studio, add a **Browser** source and set the viewport to **960 × 280**. Choose **Copy OBS source link** and paste the link in the URL field. This needs internet access to load. Anyone with the link can see your captions. For offline use, download the HTML timer, check **Local file** and select the downloaded timer. The chequerboard marks the transparent area.
 
 Right-click the source and select **Interact**. Click the cat or press Space to pause or continue. Use R to reset and + or − to adjust by one minute. Enable **Refresh browser when scene becomes active** if you want to restart on every visit.
 
-The timer is silent. It works offline and needs no account. No analytics, dependencies or API keys. The included five-minute preset uses Russian captions. Save a new timer from the English editor for English captions.
+The timer is silent and needs no account. The included five-minute preset uses Russian captions. Save a new timer from the English editor for English captions. The optional [Studio pack](#studio) adds full-screen scenes, study intervals, lower thirds and camera frames.
 
 ### Использование / Usage
 
