@@ -7,6 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>MurrRail — таймер для OBS с пиксельным котом</title>
 <link rel="canonical" href="https://phantomlancerfreedraft.github.io/murrrail-obs/">
+<link rel="alternate" hreflang="ru" href="https://phantomlancerfreedraft.github.io/murrrail-obs/">
+<link rel="alternate" hreflang="en" href="https://phantomlancerfreedraft.github.io/murrrail-obs/en.html">
+<link rel="alternate" hreflang="x-default" href="https://phantomlancerfreedraft.github.io/murrrail-obs/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Бесплатный таймер для OBS Studio с пиксельным котом">
 <meta property="og:description" content="Напишите свою фразу, выберите время и цвет. Скопируйте ссылку в OBS или скачайте таймер для работы без сети. RU / EN.">
@@ -81,58 +84,58 @@ form,.window,.columns>*{min-width:0}
  <div class="mark"><canvas id="logo" width="40" height="36" aria-hidden="true"></canvas>MurrRail <small>OBS</small></div>
  <nav><button id="ru" lang="ru" aria-pressed="true">RU</button><button id="en" lang="en" aria-pressed="false">EN</button></nav>
 </header>
-<h1 data-en="A countdown for your stream">Таймер до начала стрима</h1>
-<p class="intro" data-en="Set the time and caption. Use the link in OBS Studio or download a local copy.">Укажите время и подпись. Скопируйте ссылку в OBS Studio или скачайте таймер для работы без интернета.</p>
+<h1 data-en="A countdown for your stream" data-ru="Таймер до начала стрима">Таймер до начала стрима</h1>
+<p class="intro" data-en="Set the time and caption. Use the link in OBS Studio or download a local copy." data-ru="Укажите время и подпись. Скопируйте ссылку в OBS Studio или скачайте таймер для работы без интернета.">Укажите время и подпись. Скопируйте ссылку в OBS Studio или скачайте таймер для работы без интернета.</p>
 <div class="columns">
  <section class="window">
-  <div class="between"><span class="little" data-en="Preview">Как в эфире</span><span class="light" id="state"></span></div>
+  <div class="between"><span class="little" data-en="Preview" data-ru="Как в эфире">Как в эфире</span><span class="light" id="state"></span></div>
   <div class="frame"><canvas id="badge" width="960" height="280" role="img"></canvas></div>
   <div class="actions">
-   <button id="play" type="button"></button><button id="reset" data-en="Reset">Сначала</button>
-   <button id="minus" data-en="−1 min">−1 мин</button><button id="plus" data-en="+1 min">+1 мин</button>
+   <button id="play" type="button"></button><button id="reset" data-en="Reset" data-ru="Сначала">Сначала</button>
+   <button id="minus" data-en="−1 min" data-ru="−1 мин">−1 мин</button><button id="plus" data-en="+1 min" data-ru="+1 мин">+1 мин</button>
   </div>
-  <p class="hint" data-en="The grid marks transparent areas. Only the timer and the cat appear in OBS.">Клетки обозначают прозрачный фон. В OBS останется только плашка с котом.</p>
+  <p class="hint" data-en="The grid marks transparent areas. Only the timer and the cat appear in OBS." data-ru="Клетки обозначают прозрачный фон. В OBS останется только плашка с котом.">Клетки обозначают прозрачный фон. В OBS останется только плашка с котом.</p>
  </section>
  <form id="settings">
   <div class="clock">
-    <div><label for="min" data-en="Minutes">Минуты</label><input id="min" type="number" inputmode="numeric" min="0" max="5999" value="5" required></div>
-    <div><label for="sec" data-en="Seconds">Секунды</label><input id="sec" type="number" inputmode="numeric" min="0" max="59" value="0" required></div>
+    <div><label for="min" data-en="Minutes" data-ru="Минуты">Минуты</label><input id="min" type="number" inputmode="numeric" min="0" max="5999" value="5" required></div>
+    <div><label for="sec" data-en="Seconds" data-ru="Секунды">Секунды</label><input id="sec" type="number" inputmode="numeric" min="0" max="59" value="0" required></div>
   </div>
   <div class="row">
-   <button type="button" data-preset="1" data-en="1 min">1 мин</button>
-   <button type="button" data-preset="5" data-en="5 min">5 мин</button>
-   <button type="button" data-preset="10" data-en="10 min">10 мин</button>
-   <button type="button" data-preset="25" data-en="25 min">25 мин</button>
+   <button type="button" data-preset="1" data-en="1 min" data-ru="1 мин">1 мин</button>
+   <button type="button" data-preset="5" data-en="5 min" data-ru="5 мин">5 мин</button>
+   <button type="button" data-preset="10" data-en="10 min" data-ru="10 мин">10 мин</button>
+   <button type="button" data-preset="25" data-en="25 min" data-ru="25 мин">25 мин</button>
   </div>
-  <div><label for="label" data-en="Countdown caption">Пока идёт отсчёт</label><input id="label" maxlength="36" value="До начала эфира"></div>
-  <div><label for="done" data-en="When the timer ends">Когда время закончится</label><input id="done" maxlength="36" value="Начинаем!"></div>
-  <div class="between"><span style="font-size:14px" data-en="Accent">Акцент</span><div class="swatches" id="colors"></div></div>
-  <label class="inline"><input id="auto" type="checkbox" checked><span data-en="Start as soon as the file opens">Запускать при открытии файла</span></label>
-  <label class="inline"><input id="still" type="checkbox"><span data-en="Turn off the cat animation">Отключить анимацию кота</span></label>
+  <div><label for="label" data-en="Countdown caption" data-ru="Пока идёт отсчёт">Пока идёт отсчёт</label><input id="label" maxlength="36" value="До начала эфира"></div>
+  <div><label for="done" data-en="When the timer ends" data-ru="Когда время закончится">Когда время закончится</label><input id="done" maxlength="36" value="Начинаем!"></div>
+  <div class="between"><span style="font-size:14px" data-en="Accent" data-ru="Акцент">Акцент</span><div class="swatches" id="colors"></div></div>
+  <label class="inline"><input id="auto" type="checkbox" checked><span data-en="Start as soon as the file opens" data-ru="Запускать при открытии файла">Запускать при открытии файла</span></label>
+  <label class="inline"><input id="still" type="checkbox"><span data-en="Turn off the cat animation" data-ru="Отключить анимацию кота">Отключить анимацию кота</span></label>
   <div>
-   <button type="submit" class="download" data-en="↓  Download timer for OBS">↓  Скачать таймер для OBS</button>
-   <button id="copyLink" type="button" data-en="Copy OBS source link">Скопировать ссылку для OBS</button>
+   <button type="submit" class="download" data-en="↓  Download timer for OBS" data-ru="↓  Скачать таймер для OBS">↓  Скачать таймер для OBS</button>
+   <button id="copyLink" type="button" data-en="Copy OBS source link" data-ru="Скопировать ссылку для OBS">Скопировать ссылку для OBS</button>
    <input id="sourceLink" aria-label="URL · OBS Studio" type="text" readonly hidden>
    <p role="status" id="saveNote" class="caption"></p>
   </div>
  </form>
 </div>
 <div class="docs">
- <a href="obs.html" data-en="49-second setup video · RU">Видеоинструкция · 49 с</a>
- <a href="#setup" data-en="How to add the timer to OBS">Как добавить таймер в OBS</a>
- <a href="https://github.com/phantomlancerfreedraft/murrrail-obs#studio" target="_blank" rel="noopener noreferrer" data-en="See the stream scenes on GitHub ↗">Примеры заставок на GitHub ↗</a>
+ <a id="lessonLink" href="obs.html" data-en="49-second setup video" data-ru="Видеоинструкция · 49 с">Видеоинструкция · 49 с</a>
+ <a href="#setup" data-en="How to add the timer to OBS" data-ru="Как добавить таймер в OBS">Как добавить таймер в OBS</a>
+ <a href="https://github.com/phantomlancerfreedraft/murrrail-obs#studio" target="_blank" rel="noopener noreferrer" data-en="See the stream scenes on GitHub ↗" data-ru="Примеры заставок на GitHub ↗">Примеры заставок на GitHub ↗</a>
 </div>
-<details id="setup" class="setup" open><summary data-en="Adding your timer to OBS Studio">Как добавить таймер в OBS Studio</summary>
+<details id="setup" class="setup" open><summary data-en="Adding your timer to OBS Studio" data-ru="Как добавить таймер в OBS Studio">Как добавить таймер в OBS Studio</summary>
 <ol>
- <li data-en="In Sources, click + → Browser. Set width to 960 and height to 280. Choose either a link or a local file.">В блоке «Источники» нажмите + → Браузер. Укажите ширину 960 и высоту 280. Дальше выберите один из двух способов.</li>
- <li data-en="For a link, leave Local file off. Paste the copied link into URL. This needs internet access to load. Anyone with the link can see your captions.">По ссылке. Оставьте «Локальный файл» выключенным. Вставьте ссылку в поле URL. Для загрузки нужен интернет. Ваши подписи видны всем, у кого есть ссылка.</li>
- <li data-en="For offline use, download MurrRail-Timer.html and keep it in a permanent folder. Enable Local file and select the downloaded timer.">Без интернета. Скачайте MurrRail-Timer.html и перенесите в постоянную папку. Включите «Локальный файл» и выберите скачанный таймер.</li>
- <li data-en="To restart the countdown every time you return, enable Refresh browser when scene becomes active. Leave it off to keep counting between scenes.">Чтобы отсчёт начинался заново при каждом возвращении на сцену, включите обновление браузера при активации сцены. Для непрерывного отсчёта оставьте обновление и выгрузку скрытого источника выключенными.</li>
- <li data-en="Right-click the source and choose Interact. Click the cat to pause or continue. Use your keyboard for other controls.">Нажмите правой кнопкой на источник → «Взаимодействовать». Щёлкните по коту для паузы или продолжения. Можно пользоваться клавиатурой.</li>
+ <li data-en="In Sources, click + → Browser. Set width to 960 and height to 280. Choose either a link or a local file." data-ru="В блоке «Источники» нажмите + → Браузер. Укажите ширину 960 и высоту 280. Дальше выберите один из двух способов.">В блоке «Источники» нажмите + → Браузер. Укажите ширину 960 и высоту 280. Дальше выберите один из двух способов.</li>
+ <li data-en="For a link, leave Local file off. Paste the copied link into URL. This needs internet access to load. Anyone with the link can see your captions." data-ru="По ссылке. Оставьте «Локальный файл» выключенным. Вставьте ссылку в поле URL. Для загрузки нужен интернет. Ваши подписи видны всем, у кого есть ссылка.">По ссылке. Оставьте «Локальный файл» выключенным. Вставьте ссылку в поле URL. Для загрузки нужен интернет. Ваши подписи видны всем, у кого есть ссылка.</li>
+ <li data-en="For offline use, download MurrRail-Timer.html and keep it in a permanent folder. Enable Local file and select the downloaded timer." data-ru="Без интернета. Скачайте MurrRail-Timer.html и перенесите в постоянную папку. Включите «Локальный файл» и выберите скачанный таймер.">Без интернета. Скачайте MurrRail-Timer.html и перенесите в постоянную папку. Включите «Локальный файл» и выберите скачанный таймер.</li>
+ <li data-en="To restart the countdown every time you return, enable Refresh browser when scene becomes active. To keep counting between scenes, leave this and Shutdown source when not visible off." data-ru="Чтобы отсчёт начинался заново при каждом возвращении на сцену, включите обновление браузера при активации сцены. Для непрерывного отсчёта оставьте обновление и выгрузку скрытого источника выключенными.">Чтобы отсчёт начинался заново при каждом возвращении на сцену, включите обновление браузера при активации сцены. Для непрерывного отсчёта оставьте обновление и выгрузку скрытого источника выключенными.</li>
+ <li data-en="Right-click the source and choose Interact. Click the cat to pause or continue. Use your keyboard for other controls." data-ru="Нажмите правой кнопкой на источник → «Взаимодействовать». Щёлкните по коту для паузы или продолжения. Можно пользоваться клавиатурой.">Нажмите правой кнопкой на источник → «Взаимодействовать». Щёлкните по коту для паузы или продолжения. Можно пользоваться клавиатурой.</li>
 </ol>
-<p><kbd data-en="Space">Пробел</kbd> <span data-en="pause or resume">пауза и запуск</span>　<kbd>R</kbd> <span data-en="reset">сброс</span>　<kbd>−</kbd> <kbd>+</kbd> <span data-en="adjust by a minute">убрать или добавить минуту</span></p>
+<p><kbd data-en="Space" data-ru="Пробел">Пробел</kbd> <span data-en="pause or resume" data-ru="пауза и запуск">пауза и запуск</span>　<kbd>R</kbd> <span data-en="reset" data-ru="сброс">сброс</span>　<kbd>−</kbd> <kbd>+</kbd> <span data-en="adjust by a minute" data-ru="убрать или добавить минуту">убрать или добавить минуту</span></p>
 </details>
-<footer><span data-en="The downloaded timer works offline. No account or tracking scripts.">Скачанный таймер работает офлайн. Без регистрации и счётчиков посещаемости.</span><a href="https://github.com/phantomlancerfreedraft/murrrail-obs" target="_blank" rel="noopener noreferrer">MurrRail · GitHub ↗</a></footer>
+<footer><a id="otherVersion" lang="en" hreflang="en" href="en.html">English version</a><span data-en="The downloaded timer works offline. No account or tracking scripts." data-ru="Скачанный таймер работает офлайн. Без регистрации и счётчиков посещаемости.">Скачанный таймер работает офлайн. Без регистрации и счётчиков посещаемости.</span><a href="https://github.com/phantomlancerfreedraft/murrrail-obs" target="_blank" rel="noopener noreferrer">MurrRail · GitHub ↗</a></footer>
 </main>
 <script>
 // MurrRail · original 40 × 36 station cat. Can be used on any canvas.
@@ -348,18 +351,23 @@ function palette(){
     btn.onclick=()=>{color=hex;palette();clearStatus();paint()};$('colors').appendChild(btn);
  }
 }
-const translations=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent]);
+const translations=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.dataset.ru||el.textContent]);
 function lang(code){
  for(let [i,id] of ['label','done'].entries())if(labels[i].includes($(id).value))$(id).value=labels[i][code==='en'?1:0];
  language=code;document.documentElement.lang=code;
+ $('lessonLink').href=tr('obs.html','setup.html');
+ const other=$('otherVersion');other.lang=other.hreflang=tr('en','ru');
+ other.textContent=tr('English version','По-русски');other.href=tr('en.html','index.html');
  for(const [el,ru] of translations)el.textContent=tr(ru,el.dataset.en);
  for(let el of ['ru','en'])$(el).setAttribute('aria-pressed',String(code===el));
- document.title=tr('MurrRail — таймер для OBS с пиксельным котом','MurrRail — pixel cat countdown for OBS');
+ document.title=tr('MurrRail — таймер для OBS с пиксельным котом','Free OBS countdown timer with a pixel cat · MurrRail');
  palette();lastShown='';clearStatus();paint()
 }
 for(const id of ['min','sec','auto'])$(id).oninput=restart;
 for(const id of ['label','done','still'])$(id).oninput=()=>{paint();clearStatus()};
-for(const id of ['en','ru'])$(id).onclick=()=>lang(id);
+for(const id of ['en','ru'])$(id).onclick=()=>{lang(id);
+ if(/^https?:$/.test(location.protocol))history.replaceState(null,'',id==='en'?'en.html':'./');
+};
 for(let button of document.querySelectorAll('[data-preset]'))button.onclick=()=>{
  $('min').value=button.dataset.preset;$('sec').value=0;restart();
 }
@@ -392,11 +400,11 @@ function canExport(){
 }
 $('settings').onsubmit=e=>{
  e.preventDefault();if(!canExport())return;
- const cfg=config();saveAsFile(badgePage(cfg),'MurrRail-Timer.html');
+ const cfg=config();saveAsFile(badgePage(cfg).replace('<html lang="ru">','<html lang="'+language+'">'),'MurrRail-Timer.html');
  $('saveNote').classList.remove('error');
  $('saveNote').textContent=tr('Добавьте в OBS файл','Add this file to OBS')+' MurrRail-Timer.html · '+railTime(cfg.seconds);
 };
-restart();lang(location.hash==='#en'?'en':'ru');setInterval(paint,100);
+restart();lang(location.hash==='#en'||document.documentElement.lang==='en'?'en':'ru');setInterval(paint,100);
 
 </script>
 </body>

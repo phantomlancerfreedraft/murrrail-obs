@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to add a countdown timer to OBS Studio · MurrRail</title>
+<meta name="description" content="Add a transparent Browser source with a pixel cat. See how to set up a link or an offline HTML timer, pause the countdown and restart it when you switch scenes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://phantomlancerfreedraft.github.io/murrrail-obs/setup.html">
+<link rel="alternate" hreflang="ru" href="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
+<link rel="alternate" hreflang="en" href="https://phantomlancerfreedraft.github.io/murrrail-obs/setup.html">
+<link rel="alternate" hreflang="x-default" href="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=">
+<meta property="og:url" content="https://phantomlancerfreedraft.github.io/murrrail-obs/setup.html">
+<meta property="og:title" content="How to add a countdown timer to OBS Studio">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Add a transparent Browser source with a pixel cat. See how to set up a link or an offline HTML timer, pause the countdown and restart it when you switch scenes.">
+<meta property="og:image" content="https://phantomlancerfreedraft.github.io/murrrail-obs/lesson-cover-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"How to add a countdown timer to OBS Studio","description":"Add a transparent Browser source with a pixel cat. See how to set up a link or an offline HTML timer, pause the countdown and restart it when you switch scenes.","inLanguage":"en","duration":"PT49S","uploadDate":"2026-12-19","contentUrl":"https://phantomlancerfreedraft.github.io/murrrail-obs/obs-timer-en.mp4","thumbnailUrl":"https://phantomlancerfreedraft.github.io/murrrail-obs/lesson-cover-en.png"}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0d101c;--fg:#faf7ec;--faint:#b4bbd2;--mint:#77ecd3;--panel:#1b1f30;--edge:#34384b;--active:#68edd1}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#19283a 0%,transparent 42%),var(--base);font:16px/1.53 'Segoe UI',Arial,sans-serif;color:var(--fg);min-height:100vh}
+main{width:min(92%,1130px);margin:auto;padding:20px 0 42px}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+header,footer,.mark,.paths,.actions,.meta{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #ffffff20}
+.mark{font-size:23px;font-weight:800;letter-spacing:-.8px;color:var(--fg);gap:10px}
+.mark img{image-rendering:pixelated;width:45px}
+header>a:last-child{padding:9px 14px;border:1px solid #81dbc660;background:#54e2c20c;border-radius:10px;font-weight:650;font-size:15px}
+.meta{color:#f7bb8d;font-size:13px;font-weight:700;letter-spacing:.1em;margin:28px 0 9px;text-transform:uppercase;flex-wrap:wrap}
+.meta span+span:before{content:'/';margin-right:12px;color:#727b98}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,52px);line-height:1.12;letter-spacing:-.047em;max-width:970px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.03em}
+h3{font-size:23px;letter-spacing:-.02em}
+.intro{color:var(--faint);font-size:18px;max-width:840px;margin-top:12px}
+section{margin-top:37px;scroll-margin-top:20px}
+.player{display:grid;grid-template-columns:1.94fr 1fr;gap:24px;align-items:start;margin-top:26px}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#151632;border-radius:16px;border:1px solid var(--edge)}
+.times{border:1px solid var(--edge);border-radius:16px;padding:17px 18px;background:var(--panel)}
+.times h2{font-size:20px;margin:0 7px 12px}
+button{color:var(--fg);font:inherit;line-height:1.26;display:flex;width:100%;gap:16px;align-items:center;text-align:left;background:transparent;border:0;border-radius:7px;cursor:pointer;padding:11px 9px}
+button span{font:600 14px Consolas,monospace;color:var(--mint)}
+button:hover,button[aria-current=true]{background:#2a3046}
+button:focus-visible,summary:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hint,footer{font-size:14px;color:var(--faint)}.hint{margin-top:10px}
+.paths{align-items:stretch;gap:18px}.paths article{flex:1;min-width:0;background:var(--panel);border:1px solid var(--edge);padding:24px 26px;border-radius:16px}
+.steps{font-size:13px;font-weight:650;letter-spacing:.07em;color:var(--mint);text-transform:uppercase;margin-bottom:9px}
+ol{padding-left:22px;margin-bottom:4px}li{padding-left:3px}li+li{margin-top:10px}
+li::marker{font-weight:700;color:var(--mint)}
+p{color:#d8dced}.paths p,.faq p{margin-top:9px}
+kbd,code{overflow-wrap:anywhere;border-radius:4px;font-size:14px;color:var(--fg)}
+kbd{font:600 14px Consolas,monospace;border:1px solid #4d536e;background:#23283b;padding:4px 8px;white-space:nowrap}
+.actions{flex-wrap:wrap;gap:12px 28px;margin-top:24px}.actions a{font-weight:650}
+.actions .main{display:inline-block;background:var(--mint);color:#11242b;border-radius:10px;padding:13px 23px;font-size:16px}.actions .main:hover{background:#96f4e3;text-decoration:none}
+.control{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:20px 0 0}
+.control p{padding:14px 0;border-bottom:1px solid var(--edge)}
+.control p span{display:inline-block;min-width:116px}
+.faq details{border-bottom:1px solid var(--edge);padding:16px 3px}.faq summary{font-size:18px;cursor:pointer;font-weight:600}.faq h2{margin-bottom:6px}
+.faq p{max-width:850px;line-height:1.65}
+footer{padding-top:22px;gap:12px 28px;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--edge)}
+@media(max-width:900px){.player{grid-template-columns:1fr;gap:14px}.times div{display:grid;grid-template-columns:1fr 1fr}.times button{gap:9px;padding:11px 7px;font-size:15px}.paths{flex-direction:column}.control{grid-template-columns:1fr;gap:0}main{max-width:750px}}
+@media(max-width:520px){header>a:last-child{font-size:13px;padding:8px 11px}.mark{font-size:20px;gap:6px}.mark img{width:37px}.times div{display:block}.meta{font-size:11px;gap:7px}.meta span+span:before{margin-right:7px}.intro{font-size:16px}.times{padding:14px}.paths article{padding:20px 19px}.control p span{display:flex;gap:8px;margin-bottom:9px}section{margin-top:29px}}
+h1{text-wrap:balance}.meta .version{margin-left:auto;text-transform:none;font-weight:600;letter-spacing:0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="mark" href="en.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=" alt="">MurrRail</a>
+ <a href="en.html">Open editor</a>
+</header>
+<div class="meta"><span>OBS Studio</span><span>49 seconds</span><span>Silent video</span><a class="version" hreflang="ru" lang="ru" href="obs.html">По-русски</a></div>
+<h1>How to add a countdown timer to OBS Studio</h1>
+<p class="intro">Put a pixel cat on your stream. It keeps time until you go live and takes a nap when you pause. You can paste a link into OBS or save one HTML file. The background stays transparent either way.</p>
+<div class="player">
+ <div>
+ <video id="lesson" controls playsinline preload="metadata" width="1280" style="height:auto" poster="lesson-cover-en.png" aria-label="How to add the timer to OBS. Written steps follow the video.">
+ <source src="obs-timer-en.mp4" type="video/mp4">Download the video below.</video>
+ <p class="hint"><a href="obs-timer-en.mp4" download>Download the video, MP4 · 1.33 MB</a>　You can also read the steps below.</p>
+ </div>
+ <div class="times"><h2>Jump to a step</h2><div>
+ <button data-t="0"><span>00:00</span>See the countdown</button>
+ <button data-t="6"><span>00:06</span>Time, colour and caption</button>
+ <button data-t="13"><span>00:13</span>Copy the link</button>
+ <button data-t="19"><span>00:19</span>Add a Browser source</button>
+ <button data-t="27"><span>00:27</span>Run it offline</button>
+ <button data-t="34"><span>00:34</span>Pause and reset</button>
+ <button data-t="42"><span>00:42</span>Scan the QR code</button>
+ </div></div>
+</div>
+<section class="paths">
+<article><div class="steps">Option 1</div><h3>Paste a link</h3>
+<p>Try this if you have an internet connection when OBS loads your scene.</p>
+<ol><li>Open the <a href="en.html">free countdown editor</a>. Pick a duration and a colour. Set the two captions your viewers will see during the countdown and at zero.</li>
+<li>Click <strong>Copy OBS source link</strong>. Anyone with the link can read your captions.</li>
+<li>In OBS, go to <strong>Sources → + → Browser</strong>. Leave <strong>Local file</strong> off and paste the link in the URL field.</li>
+<li>Set <strong>Width</strong> to <strong>960</strong> and <strong>Height</strong> to <strong>280</strong>. Click OK and move the timer into place.</li></ol></article>
+<article><div class="steps">Option 2</div><h3>Use an offline file</h3>
+<p>Choose this if you want to open the timer without an internet connection.</p>
+<ol><li>Set your time, colour and captions in the <a href="en.html">editor</a>. Click <strong>Download timer for OBS</strong>.</li>
+<li>Move <code>MurrRail-Timer.html</code> to a folder where you can leave it. OBS needs the file in the same place next time.</li>
+<li>In OBS, go to <strong>Sources → + → Browser</strong>. Tick <strong>Local file</strong>, click Browse and select your saved HTML.</li>
+<li>Set the size to <strong>960 × 280</strong>. Click OK. To resize the timer on screen, drag a corner in the OBS preview.</li></ol></article>
+</section>
+<section>
+<h2>Control the timer while you stream</h2>
+<p class="intro">Right-click the Browser source in OBS and choose <strong>Interact</strong>. Use the controls in that window. The preview in the editor runs separately.</p>
+<div class="control">
+ <p><span><kbd>Space</kbd></span> Pause or resume</p>
+ <p><span><kbd>R</kbd></span> Reset to the original time</p>
+ <p><span><kbd>+</kbd> <kbd>−</kbd></span> Add or remove a minute</p>
+ <p><span>Click the cat</span> Pause or resume</p>
+</div>
+</section>
+<section class="faq"><h2>Common questions</h2>
+<details><summary>How do I restart the countdown when I switch scenes?</summary><p>In MurrRail, keep “Start as soon as the file opens” selected. In OBS, enable “Refresh browser when scene becomes active”. To keep counting while the scene is hidden, leave both that setting and “Shutdown source when not visible” off. See the <a href="https://obsproject.com/kb/browser-source" rel="noopener noreferrer">OBS Browser Source guide</a>.</p></details>
+<details><summary>Can I start the countdown by hand?</summary><p>Untick “Start as soon as the file opens”. Copy a new link or download the file again and update the source in OBS. When you’re ready, choose Interact and press Space.</p></details>
+<details><summary>Why can my viewers see the grid and the buttons?</summary><p>The Browser source is showing the editor. Click “Copy OBS source link” in the editor and paste that link into OBS. For a local file, choose the timer you downloaded. The grid only appears in the editor.</p></details>
+<details><summary>Why is OBS still showing my old caption?</summary><p>Once you’ve made your changes, paste a fresh link or replace the HTML file. If you kept the original filename, refresh the cache in the Browser source properties. The +1 min and −1 min buttons in the preview only change the preview.</p></details>
+<details><summary>Will OBS go live when the clock hits zero?</summary><p>At zero, viewers see your second caption. You decide when to start streaming or switch scenes in OBS.</p></details>
+</section>
+<div class="actions">
+<a class="main" href="en.html">Set up my timer</a>
+<a href="https://github.com/phantomlancerfreedraft/murrrail-obs#studio">See the full-screen scenes on GitHub ↗</a>
+</div>
+<footer><span>MurrRail is independent of the OBS Project. AI-assisted code and pixel art.</span>
+<a href="https://github.com/phantomlancerfreedraft/murrrail-obs/issues">Ask a technical question ↗</a></footer>
+
+</main>
+<script>
+const video=document.getElementById('lesson'),chapters=[...document.querySelectorAll('button[data-t]')];
+function highlight(){
+ const current=chapters.filter(b=>Number(b.dataset.t)<=video.currentTime).pop();
+ for(const b of chapters)b.setAttribute('aria-current',String(b===current));
+}
+for(const button of chapters)button.onclick=()=>{
+ const seconds=Number(button.dataset.t);
+ const jump=()=>{video.currentTime=seconds;highlight()};
+ if(video.readyState>0)jump();else video.addEventListener('loadedmetadata',jump,{once:true});
+ video.play().catch(()=>{});
+ if(video.getBoundingClientRect().top<0)video.scrollIntoView({block:'center'});
+};
+video.ontimeupdate=highlight;video.onseeked=highlight;highlight();
+</script>
+</body></html>

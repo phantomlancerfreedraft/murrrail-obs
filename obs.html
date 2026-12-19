@@ -7,6 +7,9 @@
 <meta name="description" content="Урок на 49 секунд. Настройте бесплатный таймер для стрима в OBS по ссылке или через локальный HTML. Прозрачный фон, пауза, сброс и перезапуск при смене сцены.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
+<link rel="alternate" hreflang="ru" href="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
+<link rel="alternate" hreflang="en" href="https://phantomlancerfreedraft.github.io/murrrail-obs/setup.html">
+<link rel="alternate" hreflang="x-default" href="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=">
 <meta property="og:url" content="https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html">
 <meta property="og:title" content="Как добавить таймер в OBS Studio">
@@ -60,6 +63,7 @@ kbd{font:600 14px Consolas,monospace;border:1px solid #4d536e;background:#23283b
 footer{padding-top:22px;gap:12px 28px;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--edge)}
 @media(max-width:900px){.player{grid-template-columns:1fr;gap:14px}.times div{display:grid;grid-template-columns:1fr 1fr}.times button{gap:9px;padding:11px 7px;font-size:15px}.paths{flex-direction:column}.control{grid-template-columns:1fr;gap:0}main{max-width:750px}}
 @media(max-width:520px){header>a:last-child{font-size:13px;padding:8px 11px}.mark{font-size:20px;gap:6px}.mark img{width:37px}.times div{display:block}.meta{font-size:11px;gap:7px}.meta span+span:before{margin-right:7px}.intro{font-size:16px}.times{padding:14px}.paths article{padding:20px 19px}.control p span{display:flex;gap:8px;margin-bottom:9px}section{margin-top:29px}}
+h1{text-wrap:balance}.meta .version{margin-left:auto;text-transform:none;font-weight:600;letter-spacing:0;font-size:14px}
 </style>
 </head>
 <body>
@@ -68,7 +72,7 @@ footer{padding-top:22px;gap:12px 28px;flex-wrap:wrap;margin-top:38px;border-top:
  <a class="mark" href="index.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=" alt="">MurrRail</a>
  <a href="index.html">Открыть редактор</a>
 </header>
-<div class="meta"><span>OBS Studio</span><span>49 секунд</span><span>Без звука</span></div>
+<div class="meta"><span>OBS Studio</span><span>49 секунд</span><span>Без звука</span><a class="version" hreflang="en" lang="en" href="setup.html">English</a></div>
 <h1>Как добавить таймер обратного отсчёта в OBS Studio</h1>
 <p class="intro">Рыжий кот отсчитывает время до стрима, а на паузе засыпает. Можно вставить ссылку или сохранить один HTML-файл. Оба варианта работают с прозрачным фоном.</p>
 <div class="player">

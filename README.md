@@ -57,13 +57,15 @@
 
 ## English
 
-**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/#en)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/latest/download/MurrRail-Free.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
+[Watch the 49-second setup guide](https://phantomlancerfreedraft.github.io/murrrail-obs/setup.html) · [Download the English video](https://phantomlancerfreedraft.github.io/murrrail-obs/obs-timer-en.mp4)
+
+**[Open the free countdown editor](https://phantomlancerfreedraft.github.io/murrrail-obs/en.html)** or [download the ZIP](https://github.com/phantomlancerfreedraft/murrrail-obs/releases/latest/download/MurrRail-Free.zip), extract it, open `index.html` in Chrome and select **EN**. Set a duration, pick a colour and write the message you want viewers to see at zero.
 
 In OBS Studio, add a **Browser** source and set the viewport to **960 × 280**. Choose **Copy OBS source link** and paste the link in the URL field. This needs internet access to load. Anyone with the link can see your captions. For offline use, download the HTML timer, check **Local file** and select the downloaded timer. The chequerboard marks the transparent area.
 
 Right-click the source and select **Interact**. Click the cat or press Space to pause or continue. Use R to reset and + or − to adjust by one minute. Enable **Refresh browser when scene becomes active** if you want to restart on every visit.
 
-The timer is silent and needs no account. The included five-minute preset uses Russian captions. Save a new timer from the English editor for English captions. The optional [Studio pack](#studio) adds full-screen scenes, study intervals, lower thirds and camera frames.
+The timer is silent and needs no account. The included five-minute preset uses Russian captions. Save a new timer from the English editor for English captions. The optional [Studio pack](#studio) adds full-screen scenes, study intervals, lower thirds and camera frames. It includes all three themes with English and Russian captions. [Get Studio on Lava.top](https://app.lava.top/products/f07dd23f-af7e-441c-9b63-0c4612ca8fa8) for a one-time payment of 149 RUB.
 
 ### Использование / Usage
 

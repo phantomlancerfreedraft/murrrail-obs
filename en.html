@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Set up a free OBS Studio countdown with a pixel cat. Choose your time, colour and captions. Paste a Browser source link or download one offline HTML file.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Free OBS countdown timer with a pixel cat · MurrRail</title>
+<link rel="canonical" href="https://phantomlancerfreedraft.github.io/murrrail-obs/en.html">
+<link rel="alternate" hreflang="ru" href="https://phantomlancerfreedraft.github.io/murrrail-obs/">
+<link rel="alternate" hreflang="en" href="https://phantomlancerfreedraft.github.io/murrrail-obs/en.html">
+<link rel="alternate" hreflang="x-default" href="https://phantomlancerfreedraft.github.io/murrrail-obs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free OBS countdown timer with a pixel cat · MurrRail">
+<meta property="og:description" content="Pick a colour and write what viewers should see at zero. Use a link or keep an offline copy. No account needed.">
+<meta property="og:url" content="https://phantomlancerfreedraft.github.io/murrrail-obs/en.html">
+<meta property="og:image" content="https://phantomlancerfreedraft.github.io/murrrail-obs/social-en.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="An orange pixel cat at a snowy station beside the MurrRail countdown title.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAkCAYAAAD7PHgWAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAMJSURBVFiF3Vi/axRBFP7O20psomm8QgnCwS6X4q7wB2xAEP+BFC4I15igSxq7828wnc1xERXBKhb+AyIc5CBewFjkuIU0khSxija2x1rszu7b2TezM2dCwK+5m5n33nzz3pu3bxf4H+A2/Nht+PFF2K2ZGKHj6GRUqWNKzsSuY2Jsuu0CALwgygzPS5QSo3ZVMCJoY9DGjgmsCFKcR05yMCb4o78DAFjaWMk9cPNeWe7FZiL3slc2crTL2jsTghl++8nvwgg42lVvlJIprQt97Bhtd8mG29LGSkJsYWSjVkSqX+U5ASuCFwFtqSiVBJpzJJ8oTHMLTDXgSlclwYNejPrqmpbUvJh9m2b/lzdrLMHKS3I8PgXG6c0kXvGCyKqecTrH41OyusjqKD0ownvQK5e7+voWvGYIbr2+vgUAmL15ZqyD1INgwqy9JJwhANlGNqjSUe2lDXExBMCNO9eUssJz8lj2pM4+F+ZSiLlHmCokdF4QGgZdAMD97Q8lgrIOnZchQl2Zg9OvT5KJq7eT389fioIPHxSGIpTTw0E+qdP5tZfo3X1XICagDHF0MqqxDYFESEWsMFbocHvKc6wHOWIFj5whuMtDibIelE9y3q2Vrvk17mbkk87rUdsS5UDhIXoqmo+t/QEmHfs6SNHaTw5nYsfJbivxiNcM4Tb8WHa9MIw5izVHtIqkI5MTYx0BSlQG3ZCTm3TCTEZnp0BQBdmLe63HuPWeaeVT/HyabCgOOOmEuP46LKxTUiYhrrkNP+YSXjwBuCqvA+1WuLc/mWDV66vxLVa2Vu3nOaFmmLVUgpyc27ZwhOL0cJA9dgCgvrqG2ae3GTnRKQtwHbMILUdO4OOV/L9nQlCUEK8ZFh7keaexqCTEoao+PvpjZCYnaCKk894w6Gadiw7DoIuD3mUsW9ZQB6QQq9ohU+8JsB1NCmrf5AJmHqwiyRIJIvTb+uQXa/12kZDpHkYNK5hb7AWRMt8o4SoZ6zLDKbgNP9Z+0fr+qlBuTGVMPuH908dIlbfpxiYyOvwFZu6GYXboRUYAAAAASUVORK5CYII=">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0d101c;--fg:#faf7ec;--faint:#aeb1c5;--mint:#68edd1;--panel:#1b1f30;--edge:#35394b;--active:#68edd1}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#19283a 0%,transparent 48%),var(--base);font:16px/1.48 'Segoe UI',Arial,sans-serif;color:var(--fg);min-height:100vh}
+main{max-width:1180px;width:92%;margin:auto;padding:20px 0 42px}
+header,.between,.actions,.toggle,.row,footer,nav,label.inline,.mark{display:flex;align-items:center}
+header,.between,footer{justify-content:space-between;gap:14px}
+header{padding-bottom:18px;border-bottom:1px solid #ffffff20}
+.mark{gap:10px;font-size:23px;font-weight:800;letter-spacing:-.8px}
+.mark canvas{image-rendering:pixelated;width:45px}
+.mark small{font-size:11px;color:var(--mint);letter-spacing:1.6px;padding:4px 8px;border:1px solid #81dbc648;background:#54e2c20c;border-radius:5px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.8vw,48px);line-height:1.12;letter-spacing:-.04em;margin:28px 0 9px}
+.intro{color:var(--faint);font-size:17px}
+button,input{font:inherit;color:inherit;border:1px solid var(--edge);background:#121625;border-radius:10px;transition:background .15s,border-color .15s}
+button{cursor:pointer;font-weight:600;min-height:40px;padding:9px 16px}
+button:hover{border-color:var(--faint);background:#2b3044}
+input{width:100%;padding:11px 13px;min-width:0}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{gap:6px}nav button{font-size:14px;min-height:36px;padding:6px 12px}
+[aria-pressed=true]:not(.sw){background:var(--fg);border-color:transparent;color:#151523}
+.columns{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;margin-top:27px}
+.window,form{background:var(--panel);border-radius:20px;border:1px solid #ffffff17}
+.window{display:flex;flex-direction:column;overflow:hidden}
+.window>.between{padding:18px 22px}.little{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.light{color:var(--mint);font-size:14px;display:flex;align-items:center;gap:9px}.light:before{content:'';border-radius:99px;background:currentColor;width:8px;height:8px;box-shadow:0 0 10px #61fcd633}
+.frame{background-color:#242639;background-image:conic-gradient(#2c2e42 25%,#242639 25% 50%,#2c2e42 50% 75%,#242639 75%);background-size:36px 36px;flex:1;display:grid;place-items:center;min-height:240px;padding:42px 6%;position:relative}
+.frame canvas{width:100%;max-width:960px;cursor:pointer}
+.actions{padding:20px 18px;gap:9px;justify-content:center;flex-wrap:wrap}
+.actions button{font-size:14px;padding:9px 15px}
+#play{min-width:110px;color:var(--mint);border-color:#549f9560}
+.hint,.dim,footer,.setup{color:var(--faint);font-size:14px}
+.hint{text-align:center;margin:0 20px 21px}
+form{padding:21px 23px;display:grid;gap:13px}
+label,legend{font-size:14px;color:#dcdeec;font-weight:500;display:block;margin-bottom:6px}
+.row{gap:8px}.clock{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clock input{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;padding:8px 13px}
+.row button{flex:1;font-size:14px;padding:6px 8px;white-space:nowrap;min-height:34px}
+.swatches{display:flex;gap:13px;align-items:center}
+.sw{min-height:0;width:27px;height:27px;border:none;padding:0;border-radius:50%;background:var(--sw)}
+.sw:hover,.sw[aria-pressed=true]{background:var(--sw);box-shadow:0 0 0 3px var(--panel),0 0 0 5px white}
+.inline{margin:0;gap:9px;cursor:pointer;font-size:14px}.inline input{width:17px;height:17px;accent-color:var(--mint);cursor:pointer;margin:0}
+.download{background:var(--mint);color:#11242b;border-color:transparent;padding:14px 12px;font-weight:750;width:100%;margin-top:3px}
+.download:hover{background:#96f4e3;border-color:transparent}
+.caption{font-size:12px;color:var(--faint);margin:7px 0 0;text-align:center}
+.setup{margin-top:24px;padding:20px 24px;border:1px solid var(--edge);border-radius:15px;line-height:1.65}
+summary{color:var(--fg);cursor:pointer;font-size:17px;font-weight:650}ol{padding-left:22px;margin-bottom:8px}
+li+li{margin-top:4px}kbd{color:var(--fg);padding:2px 6px;border:1px solid #454c63;border-radius:4px;font:13px ui-monospace,monospace}
+footer{font-size:13px;margin:22px 4px;flex-wrap:wrap}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+.error{color:#ffb48e}
+#copyLink{width:100%;margin-top:9px;font-size:15px}
+#sourceLink{margin-top:6px;padding:7px;font:13px monospace}
+.docs{margin:19px 0 0;display:flex;gap:12px 25px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px}
+.docs a{border-bottom:1px solid #68edd13b}
+form,.window,.columns>*{min-width:0}
+@media(max-width:840px){.columns{grid-template-columns:1fr}.frame{min-height:170px;padding:29px 5%}main{max-width:660px}.actions{padding:15px 8px}.actions button{padding:6px 9px}#play{min-width:83px}.hint{margin:0 12px 16px}.window>.between{padding:15px 18px}}
+@media(max-width:440px){.mark small{display:none}.columns{gap:14px;margin-top:20px}.frame{min-height:135px}.actions{gap:6px}.actions button{min-height:36px;font-size:13px}.intro{font-size:15px}form{padding:18px}.setup{padding:16px}nav button{padding:7px 9px}.swatches{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark"><canvas id="logo" width="40" height="36" aria-hidden="true"></canvas>MurrRail <small>OBS</small></div>
+ <nav><button id="ru" lang="ru" aria-pressed="false">RU</button><button id="en" lang="en" aria-pressed="true">EN</button></nav>
+</header>
+<h1 data-en="A countdown for your stream" data-ru="Таймер до начала стрима">A countdown for your stream</h1>
+<p class="intro" data-en="Set the time and caption. Use the link in OBS Studio or download a local copy." data-ru="Укажите время и подпись. Скопируйте ссылку в OBS Studio или скачайте таймер для работы без интернета.">Set the time and caption. Use the link in OBS Studio or download a local copy.</p>
+<div class="columns">
+ <section class="window">
+  <div class="between"><span class="little" data-en="Preview" data-ru="Как в эфире">Preview</span><span class="light" id="state"></span></div>
+  <div class="frame"><canvas id="badge" width="960" height="280" role="img"></canvas></div>
+  <div class="actions">
+   <button id="play" type="button"></button><button id="reset" data-en="Reset" data-ru="Сначала">Reset</button>
+   <button id="minus" data-en="−1 min" data-ru="−1 мин">−1 min</button><button id="plus" data-en="+1 min" data-ru="+1 мин">+1 min</button>
+  </div>
+  <p class="hint" data-en="The grid marks transparent areas. Only the timer and the cat appear in OBS." data-ru="Клетки обозначают прозрачный фон. В OBS останется только плашка с котом.">The grid marks transparent areas. Only the timer and the cat appear in OBS.</p>
+ </section>
+ <form id="settings">
+  <div class="clock">
+    <div><label for="min" data-en="Minutes" data-ru="Минуты">Minutes</label><input id="min" type="number" inputmode="numeric" min="0" max="5999" value="5" required></div>
+    <div><label for="sec" data-en="Seconds" data-ru="Секунды">Seconds</label><input id="sec" type="number" inputmode="numeric" min="0" max="59" value="0" required></div>
+  </div>
+  <div class="row">
+   <button type="button" data-preset="1" data-en="1 min" data-ru="1 мин">1 min</button>
+   <button type="button" data-preset="5" data-en="5 min" data-ru="5 мин">5 min</button>
+   <button type="button" data-preset="10" data-en="10 min" data-ru="10 мин">10 min</button>
+   <button type="button" data-preset="25" data-en="25 min" data-ru="25 мин">25 min</button>
+  </div>
+  <div><label for="label" data-en="Countdown caption" data-ru="Пока идёт отсчёт">Countdown caption</label><input id="label" maxlength="36" value="Starting soon"></div>
+  <div><label for="done" data-en="When the timer ends" data-ru="Когда время закончится">When the timer ends</label><input id="done" maxlength="36" value="We’re live!"></div>
+  <div class="between"><span style="font-size:14px" data-en="Accent" data-ru="Акцент">Accent</span><div class="swatches" id="colors"></div></div>
+  <label class="inline"><input id="auto" type="checkbox" checked><span data-en="Start as soon as the file opens" data-ru="Запускать при открытии файла">Start as soon as the file opens</span></label>
+  <label class="inline"><input id="still" type="checkbox"><span data-en="Turn off the cat animation" data-ru="Отключить анимацию кота">Turn off the cat animation</span></label>
+  <div>
+   <button type="submit" class="download" data-en="↓  Download timer for OBS" data-ru="↓  Скачать таймер для OBS">↓  Download timer for OBS</button>
+   <button id="copyLink" type="button" data-en="Copy OBS source link" data-ru="Скопировать ссылку для OBS">Copy OBS source link</button>
+   <input id="sourceLink" aria-label="URL · OBS Studio" type="text" readonly hidden>
+   <p role="status" id="saveNote" class="caption"></p>
+  </div>
+ </form>
+</div>
+<div class="docs">
+ <a id="lessonLink" href="setup.html" data-en="49-second setup video" data-ru="Видеоинструкция · 49 с">49-second setup video</a>
+ <a href="#setup" data-en="How to add the timer to OBS" data-ru="Как добавить таймер в OBS">How to add the timer to OBS</a>
+ <a href="https://github.com/phantomlancerfreedraft/murrrail-obs#studio" target="_blank" rel="noopener noreferrer" data-en="See the stream scenes on GitHub ↗" data-ru="Примеры заставок на GitHub ↗">See the stream scenes on GitHub ↗</a>
+</div>
+<details id="setup" class="setup" open><summary data-en="Adding your timer to OBS Studio" data-ru="Как добавить таймер в OBS Studio">Adding your timer to OBS Studio</summary>
+<ol>
+ <li data-en="In Sources, click + → Browser. Set width to 960 and height to 280. Choose either a link or a local file." data-ru="В блоке «Источники» нажмите + → Браузер. Укажите ширину 960 и высоту 280. Дальше выберите один из двух способов.">In Sources, click + → Browser. Set width to 960 and height to 280. Choose either a link or a local file.</li>
+ <li data-en="For a link, leave Local file off. Paste the copied link into URL. This needs internet access to load. Anyone with the link can see your captions." data-ru="По ссылке. Оставьте «Локальный файл» выключенным. Вставьте ссылку в поле URL. Для загрузки нужен интернет. Ваши подписи видны всем, у кого есть ссылка.">For a link, leave Local file off. Paste the copied link into URL. This needs internet access to load. Anyone with the link can see your captions.</li>
+ <li data-en="For offline use, download MurrRail-Timer.html and keep it in a permanent folder. Enable Local file and select the downloaded timer." data-ru="Без интернета. Скачайте MurrRail-Timer.html и перенесите в постоянную папку. Включите «Локальный файл» и выберите скачанный таймер.">For offline use, download MurrRail-Timer.html and keep it in a permanent folder. Enable Local file and select the downloaded timer.</li>
+ <li data-en="To restart the countdown every time you return, enable Refresh browser when scene becomes active. To keep counting between scenes, leave this and Shutdown source when not visible off." data-ru="Чтобы отсчёт начинался заново при каждом возвращении на сцену, включите обновление браузера при активации сцены. Для непрерывного отсчёта оставьте обновление и выгрузку скрытого источника выключенными.">To restart the countdown every time you return, enable Refresh browser when scene becomes active. To keep counting between scenes, leave this and Shutdown source when not visible off.</li>
+ <li data-en="Right-click the source and choose Interact. Click the cat to pause or continue. Use your keyboard for other controls." data-ru="Нажмите правой кнопкой на источник → «Взаимодействовать». Щёлкните по коту для паузы или продолжения. Можно пользоваться клавиатурой.">Right-click the source and choose Interact. Click the cat to pause or continue. Use your keyboard for other controls.</li>
+</ol>
+<p><kbd data-en="Space" data-ru="Пробел">Space</kbd> <span data-en="pause or resume" data-ru="пауза и запуск">pause or resume</span>　<kbd>R</kbd> <span data-en="reset" data-ru="сброс">reset</span>　<kbd>−</kbd> <kbd>+</kbd> <span data-en="adjust by a minute" data-ru="убрать или добавить минуту">adjust by a minute</span></p>
+</details>
+<footer><a id="otherVersion" lang="ru" hreflang="ru" href="index.html">По-русски</a><span data-en="The downloaded timer works offline. No account or tracking scripts." data-ru="Скачанный таймер работает офлайн. Без регистрации и счётчиков посещаемости.">The downloaded timer works offline. No account or tracking scripts.</span><a href="https://github.com/phantomlancerfreedraft/murrrail-obs" target="_blank" rel="noopener noreferrer">MurrRail · GitHub ↗</a></footer>
+</main>
+<script>
+// MurrRail · original 40 × 36 station cat. Can be used on any canvas.
+function stationCat(ctx,x,y,scale,t,scarf='#55e8d4',sleep=false) {
+  const ink='#291a3c',warm='#fc903b',sun='#ffc365',tip='#ffe29e',white='#fff4d4',red='#bf4b31',rust='#de5928';
+  const eye=sleep||t%4.8>4.61||((t+.1)%11<.13);
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  function p(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+  function s(x,y,w,h,c){p(x+1,y,w-2,h,c);p(x,y+1,w,h-2,c)}
+  // Tail
+  const swish=Math.round(1.7*Math.sin(t*2.15));
+  s(3,27,17,7,ink);s(1,24+swish,8,8-swish,ink);s(0,21+swish,7,8,ink);
+  s(4,28,12,5,warm);p(3,25+swish,5,6-swish,warm);s(1,22+swish,5,6,white);
+  p(3,27+swish,4,1,tip);p(6,29,2,4,rust);p(10,28,2,5,rust);
+  // Body
+  s(10,22,22,13,ink);s(8,26,10,9,ink);s(11,24,20,10,warm);
+  s(9,27,9,7,sun);p(10,28,4,1,rust);p(9,30,4,1,rust);
+  p(16,26,11,7,white);s(14,32,8,4,ink);s(23,32,8,4,ink);
+  p(15,33,6,2,white);p(24,33,6,2,white);p(17,34,1,1,sun);p(26,34,1,1,sun);
+  p(16,30,1,3,red);p(26,30,1,3,red);p(21,31,2,4,ink);p(29,28,2,1,rust);
+  // Wool collar and ticket
+  s(10,21,23,6,ink);s(11,22,21,4,scarf);p(11,25,18,1,'#00000039');
+  s(19,24,5,5,ink);s(20,25,3,3,sun);p(21,25,1,1,white);
+  s(27,24,5,7,ink);p(28,25,3,5,scarf);p(28,28,3,1,white);
+  ctx.translate(0,t%5.5>4.6?1:0);
+  // Ears
+  for(let i=0;i<2;i++){
+   ctx.save();if(i){ctx.translate(42,0);ctx.scale(-1,1)}
+   p(8,2,4,12,ink);p(9,1,2,1,ink);p(10,3,4,8,ink);
+   p(14,5,2,6,ink);p(16,6,2,6,ink);p(9,3,2,9,sun);p(11,4,2,7,sun);
+   p(13,6,2,6,sun);p(10,6,2,5,rust);p(12,7,2,4,'#ffb2a1');ctx.restore();
+  }
+  // Cheeks
+  p(15,5,12,2,ink);p(7,10,28,10,ink);p(6,13,30,5,ink);p(9,18,24,4,ink);p(13,21,16,3,ink);
+  p(15,6,12,2,sun);p(11,8,20,13,warm);p(8,11,26,8,warm);p(7,14,28,3,warm);
+  p(10,10,21,3,sun);p(11,8,20,3,sun);p(14,7,14,2,sun);p(15,6,12,1,tip);
+  p(16,7,2,3,rust);p(20,6,2,5,rust);p(24,7,2,3,rust);
+  p(8,12,3,1,rust);p(7,15,4,1,rust);p(31,12,3,1,rust);p(31,15,4,1,rust);
+  p(10,17,22,4,white);p(8,17,2,2,tip);p(32,17,2,2,tip);
+  p(14,20,14,3,white);p(18,15,6,4,white);p(20,13,2,3,white);
+  for(let xx of [13,26]){
+   if(eye){p(xx,15,3,1,ink);p(xx-1,14,1,1,ink);p(xx+3,14,1,1,ink)}
+   else{s(xx,12,3,5,ink);p(xx,13,1,1,white)}
+   p(xx-1,17,4,1,'#ffaf91');
+  }
+  p(20,16,2,1,red);p(20,17,2,1,ink);p(18,18,2,1,ink);p(22,18,2,1,ink);
+  p(4,16,5,1,ink);p(5,19,4,1,ink);p(33,16,5,1,ink);p(33,19,4,1,ink);
+  p(9,11,2,1,tip);p(11,10,3,1,tip);
+  ctx.restore()
+}
+
+
+// All durations in the saved preferences are expressed in seconds.
+function kitchenTimer(seconds, auto, at=Date.now()) {
+  const max=359999000;
+  const duration=Math.min(max,Math.max(1000,Math.round(Number(seconds)||1)*1000));
+  let span=duration,lower=0,stamp=at,live=!!auto;
+  const elapsed=t=>Math.max(0,lower+(live?Math.max(0,t-stamp):0));
+  function read(t=Date.now()){
+    const used=elapsed(t),left=Math.max(0,span-used);
+    return {running:live&&left>0,finished:left<=0,seconds:Math.ceil(left/1000),
+      ratio:Math.min(1,used/span),ms:left,duration:span/1000};
+  }
+  function action(key,t=Date.now()){
+    const used=elapsed(t);let left=Math.max(0,span-used);
+    if(key==='end'){lower=span;stamp=t;live=true}
+    if(key==='reset'){lower=0;stamp=t;span=duration;live=!!auto}
+    if(key==='toggle'){
+      if(left<=0){span=duration;lower=0;live=true}
+      else {lower=used;live=!live}
+      stamp=t;
+    }
+    if(key==='plus'||key==='minus'){
+      let next=Math.min(max,Math.max(0,left+(key==='plus'?60000:-60000)));
+      if(left<=0&&next>0){lower=0;span=next;live=true;stamp=t}
+      else if(left>0){lower=next===0?Math.max(1,used):used;span=Math.max(1,used+next);stamp=t}
+    }
+    return read(t)
+  }
+  return {read,action,overflow:t=>Math.max(0,elapsed(t)-span)}
+}
+function railTime(seconds){
+  const f=n=>String(Math.floor(n)).padStart(2,'0');
+  return (seconds>=3600?f(seconds/3600)+':':'')+f(seconds/60%60)+':'+f(seconds%60);
+}
+function bindRailKeys(handle){
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target?.closest?.('button,input,textarea,select,[contenteditable=true]'))return;
+    const key={Space:'toggle',KeyR:'reset',KeyN:'next',Equal:'plus',NumpadAdd:'plus',Minus:'minus',NumpadSubtract:'minus'}[e.code];
+    if(key){e.preventDefault();handle(key)}
+  });
+}
+
+
+// Pixel art, text and progress bar share a fixed, transparent 960 × 280 frame.
+function railBadge(c,state,config,time){
+ const ink='#141527',ice='#fff6df',color=config.color||'#60efd4';
+ const x=state.ratio||0;
+ const p=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h)};
+ const box=(a,b,w,h,cut,col)=>{p(a+cut,b,w-cut*2,cut,col);p(a,b+cut,w,h-cut*2,col);p(a+cut,b+h-cut,w-cut*2,cut,col)};
+ function write(text,px,y,size,width,weight,mono,tint){
+   c.font=weight+' '+size+'px '+(mono?'"Courier New",monospace':'Arial,sans-serif');
+   const metric=c.measureText(text);let ww=Math.min(width,metric.width);
+   if(metric.width>width)c.font=weight+' '+Math.floor(size*width/metric.width)+'px '+(mono?'"Courier New",monospace':'Arial,sans-serif');
+   c.fillStyle=tint;c.textBaseline='middle';c.textAlign='left';c.fillText(text,px,y,width);
+ }
+ c.clearRect(0,0,960,280);c.save();c.imageSmoothingEnabled=false;
+ box(8,15,944,255,24,'#0e0e1fc9');box(8,7,944,253,24,color);box(14,13,932,241,20,ink);
+ box(34,32,212,201,15,'#2a2a46');p(35,202,208,3,'#454662');
+ for(const [a,b] of [[62,60],[213,86],[78,112],[183,49],[222,149],[46,167]]){
+    p(a-5,b,13,3,'#87829f');p(a,b-5,3,13,'#87829f');p(a,b,3,3,ice);
+ }
+ p(77,205,127,7,'#191a33');
+ stationCat(c,36,32,5,time,color,!state.running&&!state.finished);
+ const name=state.finished?config.done:config.title;
+ write(name,283,66,40,588,700,false,color);
+ if(!state.running&&!state.finished){p(881,49,10,31,color);p(899,49,10,31,color)}
+ else if(state.finished) {for(let j=0;j<20;j++)p(879+j*2,60+(j<6?j:12-j)*2,6,6,color)}
+ else{let d=config.still?0:Math.floor(time*2)%3;for(let i=0;i<3;i++)p(879+i*14,61,8,8,i===d?color:'#6d708a')}
+ write(state.text||railTime(state.seconds),274,151,121,635,700,true,ice);
+ p(280,215,624,7,'#43435d');p(280,215,Math.round(x*624),7,color);
+ for(let i=0;i<6;i++)p(278+i*124,212,9,13,i/5<=x?color:'#616179');
+ box(271+Math.round(x*624),209,19,19,4,ice);
+ c.restore();
+}
+function startBadge(settings) {
+ const canvas=document.getElementById('badge'),ctx=canvas.getContext('2d');
+ const timer=kitchenTimer(settings.seconds,settings.auto);
+ let now=0;
+ function render(){
+   const state=timer.read();
+   railBadge(ctx,state,settings,settings.still?0:(Date.now()/1000)%1000);
+   canvas.setAttribute('aria-label',(state.finished?settings.done:settings.title)+' '+railTime(state.seconds));
+ }
+ bindRailKeys(key=>{timer.action(key);render()});
+ canvas.addEventListener('click',()=>{timer.action('toggle');render()});
+ render();setInterval(render,settings.still?250:100);
+}
+function htmlValue(value){
+ return JSON.stringify(value).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+}
+function badgePage(config) {
+ const body=[stationCat,kitchenTimer,railTime,bindRailKeys,railBadge,startBadge].map(fn=>fn.toString()).join('\n');
+ return '<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\';"><title>MurrRail · OBS</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;overflow:hidden;background:transparent}canvas{display:block;width:min(100vw,342.85714vh);height:auto;cursor:pointer}</style><canvas id="badge" width="960" height="280" role="img"></canvas><script>\n'+body+'\nstartBadge('+htmlValue(config)+')<\/script></html>';
+}
+function saveAsFile(data,name,type='text/html;charset=utf-8'){
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+
+// The URL fragment is read by the timer in the browser. No configuration server.
+function railSourceLink(config, language) {
+ const query=new URLSearchParams({
+   t:String(config.seconds),c:config.color.slice(1),title:config.title,end:config.done,
+   autostart:config.auto?'1':'0',still:config.still?'1':'0',lang:language==='en'?'en':'ru'
+ });
+ return 'https://phantomlancerfreedraft.github.io/murrrail-obs/MurrRail-Timer.html#'+query;
+}
+function railLinkSettings(fallback,fragment) {
+ if(!fragment||fragment.length>2600)return fallback;
+ const p=new URLSearchParams(fragment.replace(/^#/,'')),raw=p.get('t'),c=p.get('c');
+ if(!/^\d{1,6}$/.test(raw)||+raw<1||+raw>359999)return fallback;
+ const english=p.get('lang')==='en';
+ const label=(key,defaultText)=>{
+   const str=(p.get(key)||'').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
+   return Array.from(str).slice(0,36).join('')||defaultText;
+ };
+ return {seconds:+raw, color:/^[a-f0-9]{6}$/i.test(c||'')?'#'+c:fallback.color,
+  title:label('title',english?'Starting soon':fallback.title),
+  done:label('end',english?'We’re live!':fallback.done),
+  still:p.get('still')==='1',auto:p.get('autostart')!=='0'};
+}
+
+const $=id=>document.getElementById(id);
+let language='ru',timer,color='#68edd1',lastShown='';
+const tr=(a,b)=>language==='en'?b:a;
+const labels=[['До начала эфира','Starting soon'],['Начинаем!','We’re live!']];
+const swatches=[['#68edd1','Мята','Mint'],['#ffb566','Абрикос','Apricot'],['#b59afa','Сирень','Lilac'],['#ff91ba','Роза','Rose'],['#84c8ff','Небо','Sky']];
+function config(){
+ const f=(id,n)=>$(id).value.trim()||tr(...labels[n]);
+ return {seconds:Math.max(1,Math.min(359999,Math.round(Number($('min').value)*60+Number($('sec').value))||0)),title:f('label',0),done:f('done',1),auto:$('auto').checked,still:$('still').checked,color}
+}
+const context=$('badge').getContext('2d');
+function paint(){
+ let s=timer.read(),cfg=config();
+ railBadge(context,s,cfg,cfg.still?0:Date.now()/1000%1000);
+ const phase=s.finished?tr('Время вышло','Finished'):s.running?tr('Идёт отсчёт','Running'):tr('На паузе','Paused');
+ if(lastShown!==phase){
+   $('state').textContent=phase;
+   $('play').textContent=s.running?tr('Пауза','Pause'):s.finished?tr('Ещё раз','Replay'):tr('Запуск','Play');
+   lastShown=phase;
+ }
+ $('badge').setAttribute('aria-label',phase+' '+railTime(s.seconds));
+}
+function clearStatus(){
+ $('sourceLink').hidden=true;$('sourceLink').value='';
+ $('saveNote').classList.remove('error');
+ $('saveNote').textContent=tr('Сохранится полный отсчёт','The downloaded file starts at')+' · '+railTime(config().seconds)+' · 960 × 280';
+}
+function restart(){
+ const cfg=config();timer=kitchenTimer(cfg.seconds,cfg.auto);
+ for(let button of document.querySelectorAll('[data-preset]'))button.setAttribute('aria-pressed',String(Number(button.dataset.preset)*60===cfg.seconds));
+ clearStatus();paint()
+}
+function previewAction(op){if(op!=='next'){timer.action(op);paint()}}
+function palette(){
+ $('colors').replaceChildren();const l=$('logo').getContext('2d');l.clearRect(0,0,40,36);stationCat(l,0,0,1,1,color);
+ for(let [hex,a,b] of swatches){
+    const btn=document.createElement('button');btn.type='button';btn.className='sw';
+    btn.setAttribute('aria-label',tr(a,b));btn.title=tr(a,b);
+    btn.style.setProperty('--sw',hex);btn.setAttribute('aria-pressed',String(color===hex));
+    btn.onclick=()=>{color=hex;palette();clearStatus();paint()};$('colors').appendChild(btn);
+ }
+}
+const translations=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.dataset.ru||el.textContent]);
+function lang(code){
+ for(let [i,id] of ['label','done'].entries())if(labels[i].includes($(id).value))$(id).value=labels[i][code==='en'?1:0];
+ language=code;document.documentElement.lang=code;
+ $('lessonLink').href=tr('obs.html','setup.html');
+ const other=$('otherVersion');other.lang=other.hreflang=tr('en','ru');
+ other.textContent=tr('English version','По-русски');other.href=tr('en.html','index.html');
+ for(const [el,ru] of translations)el.textContent=tr(ru,el.dataset.en);
+ for(let el of ['ru','en'])$(el).setAttribute('aria-pressed',String(code===el));
+ document.title=tr('MurrRail — таймер для OBS с пиксельным котом','Free OBS countdown timer with a pixel cat · MurrRail');
+ palette();lastShown='';clearStatus();paint()
+}
+for(const id of ['min','sec','auto'])$(id).oninput=restart;
+for(const id of ['label','done','still'])$(id).oninput=()=>{paint();clearStatus()};
+for(const id of ['en','ru'])$(id).onclick=()=>{lang(id);
+ if(/^https?:$/.test(location.protocol))history.replaceState(null,'',id==='en'?'en.html':'./');
+};
+for(let button of document.querySelectorAll('[data-preset]'))button.onclick=()=>{
+ $('min').value=button.dataset.preset;$('sec').value=0;restart();
+}
+for(let op of ['play','reset','minus','plus'])$(op).onclick=()=>previewAction(op==='play'?'toggle':op);
+$('badge').onclick=()=>previewAction('toggle');bindRailKeys(previewAction);
+$('copyLink').onclick=async()=>{
+ if(!$('settings').reportValidity()||!canExport())return;
+ const url=railSourceLink(config(),language);
+ const input=$('sourceLink');
+ input.value=url;input.hidden=false;
+ $('saveNote').classList.remove('error');
+ try{
+   await navigator.clipboard.writeText(url);
+   if(input.value===url)$('saveNote').textContent=tr('Ссылка скопирована. Вставьте её в поле URL источника «Браузер».','Link copied. Paste it in the URL field of a Browser source.');
+ }catch{
+   if(input.value!==url)return;
+   input.focus();input.select();
+   $('saveNote').textContent=tr('Скопируйте выделенную ссылку и вставьте её в поле URL в OBS.','Copy the selected link and paste it into the URL field in OBS.');
+ }
+};
+$('sourceLink').onclick=e=>e.target.select();
+document.querySelector('a[href="#setup"]').onclick=e=>{
+ e.preventDefault();$('setup').open=true;$('setup').scrollIntoView();$('setup').querySelector('summary').focus({preventScroll:true});
+};
+function canExport(){
+ if(+$('min').value*60 + +$('sec').value<1){
+   $('saveNote').classList.add('error');$('saveNote').textContent=tr('Укажите хотя бы 1 секунду.','Enter at least 1 second.');$('sec').focus();return false;
+ }
+ return true;
+}
+$('settings').onsubmit=e=>{
+ e.preventDefault();if(!canExport())return;
+ const cfg=config();saveAsFile(badgePage(cfg).replace('<html lang="ru">','<html lang="'+language+'">'),'MurrRail-Timer.html');
+ $('saveNote').classList.remove('error');
+ $('saveNote').textContent=tr('Добавьте в OBS файл','Add this file to OBS')+' MurrRail-Timer.html · '+railTime(cfg.seconds);
+};
+restart();lang(location.hash==='#en'||document.documentElement.lang==='en'?'en':'ru');setInterval(paint,100);
+
+</script>
+</body>
+</html>
