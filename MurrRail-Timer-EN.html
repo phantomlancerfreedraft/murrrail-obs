@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';"><title>MurrRail · OBS</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;overflow:hidden;background:transparent}canvas{display:block;width:min(100vw,342.85714vh);height:auto;cursor:pointer}</style><canvas id="badge" width="960" height="280" role="img"></canvas><script>
+function stationCat(ctx,x,y,scale,t,scarf='#55e8d4',sleep=false) {
+  const ink='#291a3c',warm='#fc903b',sun='#ffc365',tip='#ffe29e',white='#fff4d4',red='#bf4b31',rust='#de5928';
+  const eye=sleep||t%4.8>4.61||((t+.1)%11<.13);
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  function p(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+  function s(x,y,w,h,c){p(x+1,y,w-2,h,c);p(x,y+1,w,h-2,c)}
+  // Tail
+  const swish=Math.round(1.7*Math.sin(t*2.15));
+  s(3,27,17,7,ink);s(1,24+swish,8,8-swish,ink);s(0,21+swish,7,8,ink);
+  s(4,28,12,5,warm);p(3,25+swish,5,6-swish,warm);s(1,22+swish,5,6,white);
+  p(3,27+swish,4,1,tip);p(6,29,2,4,rust);p(10,28,2,5,rust);
+  // Body
+  s(10,22,22,13,ink);s(8,26,10,9,ink);s(11,24,20,10,warm);
+  s(9,27,9,7,sun);p(10,28,4,1,rust);p(9,30,4,1,rust);
+  p(16,26,11,7,white);s(14,32,8,4,ink);s(23,32,8,4,ink);
+  p(15,33,6,2,white);p(24,33,6,2,white);p(17,34,1,1,sun);p(26,34,1,1,sun);
+  p(16,30,1,3,red);p(26,30,1,3,red);p(21,31,2,4,ink);p(29,28,2,1,rust);
+  // Wool collar and ticket
+  s(10,21,23,6,ink);s(11,22,21,4,scarf);p(11,25,18,1,'#00000039');
+  s(19,24,5,5,ink);s(20,25,3,3,sun);p(21,25,1,1,white);
+  s(27,24,5,7,ink);p(28,25,3,5,scarf);p(28,28,3,1,white);
+  ctx.translate(0,t%5.5>4.6?1:0);
+  // Ears
+  for(let i=0;i<2;i++){
+   ctx.save();if(i){ctx.translate(42,0);ctx.scale(-1,1)}
+   p(8,2,4,12,ink);p(9,1,2,1,ink);p(10,3,4,8,ink);
+   p(14,5,2,6,ink);p(16,6,2,6,ink);p(9,3,2,9,sun);p(11,4,2,7,sun);
+   p(13,6,2,6,sun);p(10,6,2,5,rust);p(12,7,2,4,'#ffb2a1');ctx.restore();
+  }
+  // Cheeks
+  p(15,5,12,2,ink);p(7,10,28,10,ink);p(6,13,30,5,ink);p(9,18,24,4,ink);p(13,21,16,3,ink);
+  p(15,6,12,2,sun);p(11,8,20,13,warm);p(8,11,26,8,warm);p(7,14,28,3,warm);
+  p(10,10,21,3,sun);p(11,8,20,3,sun);p(14,7,14,2,sun);p(15,6,12,1,tip);
+  p(16,7,2,3,rust);p(20,6,2,5,rust);p(24,7,2,3,rust);
+  p(8,12,3,1,rust);p(7,15,4,1,rust);p(31,12,3,1,rust);p(31,15,4,1,rust);
+  p(10,17,22,4,white);p(8,17,2,2,tip);p(32,17,2,2,tip);
+  p(14,20,14,3,white);p(18,15,6,4,white);p(20,13,2,3,white);
+  for(let xx of [13,26]){
+   if(eye){p(xx,15,3,1,ink);p(xx-1,14,1,1,ink);p(xx+3,14,1,1,ink)}
+   else{s(xx,12,3,5,ink);p(xx,13,1,1,white)}
+   p(xx-1,17,4,1,'#ffaf91');
+  }
+  p(20,16,2,1,red);p(20,17,2,1,ink);p(18,18,2,1,ink);p(22,18,2,1,ink);
+  p(4,16,5,1,ink);p(5,19,4,1,ink);p(33,16,5,1,ink);p(33,19,4,1,ink);
+  p(9,11,2,1,tip);p(11,10,3,1,tip);
+  ctx.restore()
+}
+function kitchenTimer(seconds, auto, at=Date.now()) {
+  const max=359999000;
+  const duration=Math.min(max,Math.max(1000,Math.round(Number(seconds)||1)*1000));
+  let span=duration,lower=0,stamp=at,live=!!auto;
+  const elapsed=t=>Math.max(0,lower+(live?Math.max(0,t-stamp):0));
+  function read(t=Date.now()){
+    const used=elapsed(t),left=Math.max(0,span-used);
+    return {running:live&&left>0,finished:left<=0,seconds:Math.ceil(left/1000),
+      ratio:Math.min(1,used/span),ms:left,duration:span/1000};
+  }
+  function action(key,t=Date.now()){
+    const used=elapsed(t);let left=Math.max(0,span-used);
+    if(key==='end'){lower=span;stamp=t;live=true}
+    if(key==='reset'){lower=0;stamp=t;span=duration;live=!!auto}
+    if(key==='toggle'){
+      if(left<=0){span=duration;lower=0;live=true}
+      else {lower=used;live=!live}
+      stamp=t;
+    }
+    if(key==='plus'||key==='minus'){
+      let next=Math.min(max,Math.max(0,left+(key==='plus'?60000:-60000)));
+      if(left<=0&&next>0){lower=0;span=next;live=true;stamp=t}
+      else if(left>0){lower=next===0?Math.max(1,used):used;span=Math.max(1,used+next);stamp=t}
+    }
+    return read(t)
+  }
+  return {read,action,overflow:t=>Math.max(0,elapsed(t)-span)}
+}
+function railTime(seconds){
+  const f=n=>String(Math.floor(n)).padStart(2,'0');
+  return (seconds>=3600?f(seconds/3600)+':':'')+f(seconds/60%60)+':'+f(seconds%60);
+}
+function bindRailKeys(handle){
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target?.closest?.('button,input,textarea,select,[contenteditable=true]'))return;
+    const key={Space:'toggle',KeyR:'reset',KeyN:'next',Equal:'plus',NumpadAdd:'plus',Minus:'minus',NumpadSubtract:'minus'}[e.code];
+    if(key){e.preventDefault();handle(key)}
+  });
+}
+function railBadge(c,state,config,time){
+ const ink='#141527',ice='#fff6df',color=config.color||'#60efd4';
+ const x=state.ratio||0;
+ const p=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h)};
+ const box=(a,b,w,h,cut,col)=>{p(a+cut,b,w-cut*2,cut,col);p(a,b+cut,w,h-cut*2,col);p(a+cut,b+h-cut,w-cut*2,cut,col)};
+ function write(text,px,y,size,width,weight,mono,tint){
+   c.font=weight+' '+size+'px '+(mono?'"Courier New",monospace':'Arial,sans-serif');
+   const metric=c.measureText(text);let ww=Math.min(width,metric.width);
+   if(metric.width>width)c.font=weight+' '+Math.floor(size*width/metric.width)+'px '+(mono?'"Courier New",monospace':'Arial,sans-serif');
+   c.fillStyle=tint;c.textBaseline='middle';c.textAlign='left';c.fillText(text,px,y,width);
+ }
+ c.clearRect(0,0,960,280);c.save();c.imageSmoothingEnabled=false;
+ box(8,15,944,255,24,'#0e0e1fc9');box(8,7,944,253,24,color);box(14,13,932,241,20,ink);
+ box(34,32,212,201,15,'#2a2a46');p(35,202,208,3,'#454662');
+ for(const [a,b] of [[62,60],[213,86],[78,112],[183,49],[222,149],[46,167]]){
+    p(a-5,b,13,3,'#87829f');p(a,b-5,3,13,'#87829f');p(a,b,3,3,ice);
+ }
+ p(77,205,127,7,'#191a33');
+ stationCat(c,36,32,5,time,color,!state.running&&!state.finished);
+ const name=state.finished?config.done:config.title;
+ write(name,283,66,40,588,700,false,color);
+ if(!state.running&&!state.finished){p(881,49,10,31,color);p(899,49,10,31,color)}
+ else if(state.finished) {for(let j=0;j<20;j++)p(879+j*2,60+(j<6?j:12-j)*2,6,6,color)}
+ else{let d=config.still?0:Math.floor(time*2)%3;for(let i=0;i<3;i++)p(879+i*14,61,8,8,i===d?color:'#6d708a')}
+ write(state.text||railTime(state.seconds),274,151,121,635,700,true,ice);
+ p(280,215,624,7,'#43435d');p(280,215,Math.round(x*624),7,color);
+ for(let i=0;i<6;i++)p(278+i*124,212,9,13,i/5<=x?color:'#616179');
+ box(271+Math.round(x*624),209,19,19,4,ice);
+ c.restore();
+}
+function startBadge(settings) {
+ const canvas=document.getElementById('badge'),ctx=canvas.getContext('2d');
+ const timer=kitchenTimer(settings.seconds,settings.auto);
+ let now=0;
+ function render(){
+   const state=timer.read();
+   railBadge(ctx,state,settings,settings.still?0:(Date.now()/1000)%1000);
+   canvas.setAttribute('aria-label',(state.finished?settings.done:settings.title)+' '+railTime(state.seconds));
+ }
+ bindRailKeys(key=>{timer.action(key);render()});
+ canvas.addEventListener('click',()=>{timer.action('toggle');render()});
+ render();setInterval(render,settings.still?250:100);
+}
+function railLinkSettings(fallback,fragment) {
+ if(!fragment||fragment.length>2600)return fallback;
+ const p=new URLSearchParams(fragment.replace(/^#/,'')),raw=p.get('t'),c=p.get('c');
+ if(!/^\d{1,6}$/.test(raw)||+raw<1||+raw>359999)return fallback;
+ const english=p.get('lang')==='en';
+ const label=(key,defaultText)=>{
+   const str=(p.get(key)||'').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
+   return Array.from(str).slice(0,36).join('')||defaultText;
+ };
+ return {seconds:+raw, color:/^[a-f0-9]{6}$/i.test(c||'')?'#'+c:fallback.color,
+  title:label('title',english?'Starting soon':fallback.title),
+  done:label('end',english?'We’re live!':fallback.done),
+  still:p.get('still')==='1',auto:p.get('autostart')!=='0'};
+}
+function showSource(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ document.documentElement.lang=params.get('lang')==='ru'?'ru':'en';
+ startBadge(railLinkSettings({"title":"Starting soon","done":"We’re live!","color":"#68edd1","seconds":300,"auto":true,"still":false},location.hash));
+}
+showSource();window.addEventListener('hashchange',()=>location.reload())</script></html>

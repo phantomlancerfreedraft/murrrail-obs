@@ -8,6 +8,8 @@
 
 Таймер работает поверх игры, камеры или заставки. Выберите время, цвет и две подписи. Регистрация не нужна. [Посмотреть примеры полноэкранных заставок](#studio).
 
+[Попробовать отсчёт на 15 секунд](https://phantomlancerfreedraft.github.io/murrrail-obs/MurrRail-Timer.html#t=15&lang=ru) · [Готовый таймер на 5 минут](https://phantomlancerfreedraft.github.io/murrrail-obs/MurrRail-Timer.html)
+
 ### Настройка
 
 [Посмотреть видеоинструкцию за 49 секунд](https://phantomlancerfreedraft.github.io/murrrail-obs/obs.html) · [Скачать урок, MP4](https://phantomlancerfreedraft.github.io/murrrail-obs/obs-timer.mp4)
@@ -65,7 +67,7 @@ In OBS Studio, add a **Browser** source and set the viewport to **960 × 280**. 
 
 Right-click the source and select **Interact**. Click the cat or press Space to pause or continue. Use R to reset and + or − to adjust by one minute. Enable **Refresh browser when scene becomes active** if you want to restart on every visit.
 
-The timer is silent and needs no account. The included five-minute preset uses Russian captions. Save a new timer from the English editor for English captions. The optional [Studio pack](#studio) adds full-screen scenes, study intervals, lower thirds and camera frames. It includes all three themes with English and Russian captions. [Get Studio on Lava.top](https://app.lava.top/products/f07dd23f-af7e-441c-9b63-0c4612ca8fa8) for a one-time payment of 149 RUB.
+The timer is silent and needs no account. Try a [15-second countdown](https://phantomlancerfreedraft.github.io/murrrail-obs/MurrRail-Timer-EN.html#t=15&lang=en) or add the [five-minute timer](https://phantomlancerfreedraft.github.io/murrrail-obs/MurrRail-Timer-EN.html) directly to an OBS Browser source. The optional [Studio pack](#studio) adds full-screen scenes, study intervals, lower thirds and camera frames. It includes all three themes with English and Russian captions. [Get Studio on Lava.top](https://app.lava.top/products/f07dd23f-af7e-441c-9b63-0c4612ca8fa8) for a one-time payment of 149 RUB.
 
 ### Использование / Usage
 
